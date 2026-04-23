@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 4 Notes — Forest Management</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      background: #f7f8fa;
+      color: #1a1a1a;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+    .page { max-width: 860px; margin: 0 auto; padding: 48px 28px 120px; }
+
+    .week-badge {
+      display: inline-block; background: #166534; color: #fff;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 16px;
+    }
+    h1 { font-size: 32px; font-weight: 800; color: #111; line-height: 1.2; margin-bottom: 8px; }
+    .subtitle {
+      font-size: 16px; color: #6b7280; margin-bottom: 40px;
+      padding-bottom: 32px; border-bottom: 2px solid #e5e7eb;
+    }
+
+    h2 {
+      font-size: 22px; font-weight: 700; color: #111;
+      margin: 48px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #d1fae5;
+    }
+    h3 { font-size: 17px; font-weight: 700; color: #166534; margin: 26px 0 10px; }
+
+    p  { font-size: 15px; color: #374151; margin: 11px 0; }
+    ul, ol { margin: 11px 0 11px 24px; }
+    li { font-size: 15px; color: #374151; margin-bottom: 7px; line-height: 1.65; }
+    strong { font-weight: 700; color: #111; }
+
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    th { background: #166534; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+    td { padding: 9px 14px; border-bottom: 1px solid #e5e7eb; color: #374151; }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    .definition-box {
+      background: #eff6ff; border-left: 4px solid #3b82f6;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0;
+      font-size: 15px; color: #1e40af;
+    }
+    .example-box {
+      background: #fefce8; border-left: 4px solid #eab308;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0;
+      font-size: 15px; color: #713f12;
+    }
+    .note-box {
+      background: #fff7ed; border-left: 4px solid #f97316;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0;
+      font-size: 15px; color: #9a3412;
+    }
+
+    section.key-points {
+      background: #f0fdf4; border: 2px solid #166534;
+      border-radius: 12px; padding: 28px 32px; margin: 52px 0 0;
+    }
+    section.key-points h2 {
+      color: #14532d; font-size: 18px; margin-top: 0;
+      padding-bottom: 10px; border-bottom: 2px solid #bbf7d0;
+    }
+    section.key-points li { color: #166534; font-size: 15px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <span class="week-badge">Week 4</span>
+    <h1>Forests and Their Management</h1>
+    <p class="subtitle">NPTEL Study Notes &nbsp;·&nbsp; Tree Form, Measurement of Tree Attributes</p>
+    <p>
+  <strong>Overview:</strong> <br>
+  This week’s module in "Forests and Their Management" introduces the foundational principles and practices of forest mensuration—the science of measuring trees and forest stands. Students will explore the concept of tree form, understand why trees have their characteristic shapes, and learn how to quantify these forms using mathematical models and field measurements. The lectures cover essential tree attributes such as diameter, height, and basal area, and provide detailed procedures for accurate measurement, including the use of specialized instruments and the application of geometric and trigonometric principles. Mastery of these concepts is crucial for effective forest management, timber estimation, and ecological assessment.
+</p>
+
+<section>
+  <h2>Lecture 10: Tree Form</h2>
+  <p>
+    The form, or shape, of trees is a fundamental concept in forest mensuration, as it directly impacts how we measure, model, and manage forests. Understanding tree form allows foresters to estimate timber volume, predict growth, and make informed management decisions. This lecture explores the mathematical and biological basis of tree form, the reasons behind tree taper, and the practical implications for forestry. It also introduces key quantitative descriptors such as form factor and form quotient, which summarize tree shape in single values for ease of comparison and calculation.
+  </p>
+
+  <h3>What is Tree Form?</h3>
+  <ul>
+    <li>Trees consist of a stem (bole) and a crown (canopy).</li>
+    <li>The stem does not have a uniform shape—it may start broad, narrow, and then widen or taper irregularly.</li>
+    <li>Tree shapes can be generalized by plotting diameter versus height curves.</li>
+  </ul>
+  <div class="definition-box"><strong>Tree Form:</strong> The shape of a solid (tree) whose diameter or height curve is determined by the power of x in the equation y² = kxⁿ, where y is diameter, x is distance from apex, k is a constant, and n is a power indicating the form.</div>
+
+  <h3>Mathematical Representation of Tree Form</h3>
+  <ul>
+    <li>The diameter vs. height curve of a tree is not a straight line (cone) nor an ellipse; it typically has three portions:
+      <ul>
+        <li>Topmost portion: <strong>Conical</strong> (y² = kx², n = 2)</li>
+        <li>Central portion: <strong>Frustum of a paraboloid</strong> (y² = kx, n = 1)</li>
+        <li>Bottom portion: <strong>Frustum of a neiloid</strong> (y² = kx³, n = 3)</li>
+      </ul>
+    </li>
+    <li>Generalized as: y² = kxⁿ, where n = 1, 2, or 3 depending on the tree portion.</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th>Tree Portion</th>
+        <th>Geometric Form</th>
+        <th>Equation</th>
+        <th>n Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Top</td>
+        <td>Conical</td>
+        <td>y² = kx²</td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td>Middle</td>
+        <td>Frustum of Paraboloid</td>
+        <td>y² = kx</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td>Bottom</td>
+        <td>Frustum of Neiloid</td>
+        <td>y² = kx³</td>
+        <td>3</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Taper</h3>
+  <div class="definition-box"><strong>Taper:</strong> The rate of narrowing in diameter in relation to the increase in height of a given shape or form. Expressed as Δd/Δh (change in diameter per change in height), typically in cm/m, and is dimensionless.</div>
+  <ul>
+    <li>Taper is calculated as (d₁ - d₂)/h, where d₁ and d₂ are diameters at two heights separated by h.</li>
+    <li>Taper can be large (rapid diameter reduction) or small (nearly cylindrical bole).</li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> Taper and form are different. Form is the overall shape (e.g., cone, paraboloid), while taper is the rate of diameter reduction with height.</div>
+
+  <h3>Theories Explaining Tree Form</h3>
+  <ul>
+    <li><strong>Nutritional/Water Conducting Theory:</strong>
+      <ul>
+        <li>Tree form is related to the need for transporting water/nutrients efficiently.</li>
+        <li>Evolution has optimized tree shape for this purpose.</li>
+      </ul>
+    </li>
+    <li><strong>Hormonal Theory:</strong>
+      <ul>
+        <li>Growth hormones originate in the ground and move down the bole.</li>
+        <li>Higher hormone concentration inhibits radial growth (less diameter); lower concentration allows more radial growth (greater diameter).</li>
+      </ul>
+    </li>
+    <li><strong>Metzger’s Beam Theory (Mechanistic Theory):</strong>
+      <ul>
+        <li>Tree stem acts as a cantilever beam with uniform resistance to bending, anchored at the base.</li>
+        <li>Wind applies a force (P) at the top, causing maximum stress at the base.</li>
+        <li>Tree deposits more material at the base (where stress is highest) and less at the top, resulting in taper.</li>
+        <li>Bending stress at any point: S = (32PL)/(πd³), where:
+          <ul>
+            <li>P = wind force = W × A (W = wind pressure per unit area, A = crown area)</li>
+            <li>L = distance from point of force application (top)</li>
+            <li>d = diameter at the point</li>
+          </ul>
+        </li>
+        <li>Assuming S is constant (material is uniform), d³ = kL (cubic paraboloid form).</li>
+        <li>Metzger’s theory explains general tree taper, especially in conifers, but does not account for all observed forms (e.g., different lower, middle, and upper portions).</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> Metzger’s theory assumes uniform material throughout the stem, which is not strictly true in real trees.</div>
+
+  <h3>Practical Applications of Tree Form Theory</h3>
+  <ul>
+    <li>Trees in dense forests experience less wind pressure and develop longer, more cylindrical boles (less taper).</li>
+    <li>Trees growing in isolation face more wind, develop shorter, more tapered boles (greater taper).</li>
+    <li>Cylindrical boles are preferred for timber due to ease of processing and less wastage.</li>
+    <li>Farm forestry (isolated trees) may yield less profit due to greater taper—policy interventions may be needed to compensate growers.</li>
+  </ul>
+
+  <h3>Factors Affecting Stem Profile</h3>
+  <ul>
+    <li><strong>Social position within the stand:</strong> Central trees have less wind exposure and less taper; peripheral trees have more.</li>
+    <li><strong>Site quality:</strong> Fertile sites allow greater height growth; poor sites result in shorter trees.</li>
+    <li><strong>Silvicultural treatments:</strong> Higher stand density promotes greater height and less taper due to competition for sunlight.</li>
+    <li><strong>Fertilizer treatment:</strong> Influences nutrient availability and growth.</li>
+    <li><strong>Genetic parameters:</strong> Trees with cylindrical boles may pass this trait to progeny.</li>
+  </ul>
+
+  <h3>Form Factor</h3>
+  <div class="definition-box"><strong>Form Factor (f):</strong> The ratio of the volume of a tree to the volume of a specified geometrical solid (usually a cylinder) of the same height and basal area (diameter).</div>
+  <ul>
+    <li>Summarizes tree shape as a single number.</li>
+    <li>Used to estimate timber volume for management and commercial purposes.</li>
+    <li>Types of form factors:
+      <ul>
+        <li><strong>Absolute Form Factor:</strong> Uses diameter at the base of the tree. <div class="note-box"><strong>Note:</strong> Difficult to measure diameter at the base in practice.</div></li>
+        <li><strong>False/Artificial/Breast Height Form Factor:</strong> Uses diameter at breast height (1.37 m). Most commonly used due to ease of measurement.</li>
+        <li><strong>True/Normal Form Factor:</strong> Uses diameter at 10% of tree height, normalizing for different tree heights.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Form Quotient</h3>
+  <div class="definition-box"><strong>Form Quotient:</strong> A single number depicting the rate of decrease in stem diameter (taper) as the ratio of diameter at two different points on the tree.</div>
+  <ul>
+    <li>Form quotient = diameter at upper location / diameter at lower location.</li>
+    <li>Types:
+      <ul>
+        <li><strong>False Form Quotient (q₀.₅h):</strong> Diameter at 50% height divided by diameter at breast height.</li>
+        <li><strong>True Form Quotient (η):</strong> Diameter at 50% height divided by diameter at 10% height.</li>
+      </ul>
+    </li>
+    <li>Lower form quotient indicates more taper; higher value indicates more cylindrical form.</li>
+  </ul>
+
+  <h3>Worked Example: Pinus patula Tree</h3>
+  <ul>
+    <li>Given:
+      <ul>
+        <li>dbh = 45.6 cm</li>
+        <li>Height = 27.4 m</li>
+        <li>Total stem volume = 1.782 m³</li>
+        <li>Diameters at various heights provided</li>
+      </ul>
+    </li>
+    <li>Calculations:
+      <ul>
+        <li>0.1h = 2.74 m; 0.5h = 13.7 m</li>
+        <li>Diameter at 2.74 m = 40.2 cm; at 13.7 m = 30.7 cm</li>
+        <li>False form quotient = 30.7 / 45.6 = 0.673</li>
+        <li>True form quotient = 30.7 / 40.2 = 0.76</li>
+        <li>False form factor = 1.782 / 4.47 = 0.399 (cylinder volume: π/4 × 0.456² × 27.4 = 4.47 m³)</li>
+        <li>True form factor = 1.782 / 3.48 = 0.512 (cylinder volume: π/4 × 0.402² × 27.4 = 3.48 m³)</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Summary</h3>
+  <ul>
+    <li>Tree form is described mathematically and biologically; three main theories explain its development.</li>
+    <li>Form factor and form quotient provide quantitative measures of tree shape and taper.</li>
+    <li>Field measurements and proper understanding of form are key for timber estimation and forest management.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Lecture 11: Measurement of Tree Attributes – I</h2>
+  <p>
+    Accurate measurement of tree attributes is essential for forest inventory, growth studies, and management planning. The most fundamental attribute is tree diameter, which is used to calculate basal area, volume, and other important metrics. This lecture covers the standard methods and instruments for measuring tree diameter, the rationale for standard measurement points, and the advantages and limitations of various tools. Understanding these procedures ensures consistency and reliability in forest data collection.
+  </p>
+
+  <h3>Standardization of Diameter Measurement</h3>
+  <ul>
+    <li>Tree diameter decreases with height due to taper.</li>
+    <li>Standard measurement point is required for consistency—known as <strong>diameter at breast height (dbh or d)</strong>.</li>
+    <li>Breast height is:
+      <ul>
+        <li>1.37 m in some countries (e.g., USA: 4.5 ft)</li>
+        <li>1.3 m in most countries</li>
+        <li>1.2 m in Japan and Korea</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="definition-box"><strong>Diameter at Breast Height (dbh):</strong> The diameter of a tree measured at a standard height (typically 1.3 or 1.37 m) above ground level.</div>
+
+  <h3>Diameter Over and Under Bark</h3>
+  <ul>
+    <li>Trees have bark of variable thickness.</li>
+    <li>
+      <strong>Diameter over bark (dob):</strong> Measures across the outer bark.
+      <br>
+      <strong>Diameter under bark (dub):</strong> Measures inside the bark.
+    </li>
+    <li>dob = dub + 2 × thickness of bark (tb)</li>
+  </ul>
+
+  <h3>Formal Rules for Measuring Diameter</h3>
+  <ul>
+    <li><strong>Standing vertical tree on level ground:</strong> Measure at 1.3 m vertically.</li>
+    <li><strong>Tree on a slope:</strong> Measure on the uphill side at 1.3 m.</li>
+    <li><strong>Irregular stem cross-section (e.g., branch stumps):</strong> Measure at a cm above and below 1.3 m, average the two readings.</li>
+    <li><strong>Tilted tree (not upright):</strong> Measure at right angles to the tree axis at 1.3 m along the stem.</li>
+    <li><strong>Buttressed tree:</strong> Measure above the swelling (buttress).</li>
+    <li><strong>Forking below breast height:</strong> Treat each fork as a separate tree and measure each.</li>
+    <li><strong>Forking above breast height:</strong> Treat as a single tree.</li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> A tree with a buttress at 1.3 m in the Andamans: measure above the buttress.</div>
+
+  <h3>Instruments for Measuring Diameter</h3>
+  <ul>
+    <li><strong>Calipers:</strong>
+      <ul>
+        <li>Consist of a fixed jaw, moveable jaw, scale (metric or imperial), and locking screw.</li>
+        <li>To use: Place tree between jaws at breast height, move jaw to touch tree, read scale.</li>
+        <li>Issues:
+          <ul>
+            <li>Non-circular cross-section—may require averaging readings at 90° intervals.</li>
+            <li>Large and heavy—difficult to carry in dense or hilly forests.</li>
+            <li>Zero error (jaws may not align at zero).</li>
+            <li>Play in instrument (movable jaw not perpendicular or swings), causing over- or underestimation.</li>
+            <li>Sticky movement due to moisture or dirt.</li>
+          </ul>
+        </li>
+        <li>Advantages:
+          <ul>
+            <li>Direct reading of diameter (no calculation needed).</li>
+            <li>Contact points are visible—reduces error from protuberances or climbers.</li>
+            <li>Jaws crush loose bark—reduces overestimation.</li>
+            <li>Adaptable for unskilled labor (can be color-coded for diameter classes).</li>
+            <li>Errors may cancel if multiple readings are averaged.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><strong>Tape:</strong>
+      <ul>
+        <li>Types: cloth (may be metal-reinforced), plastic, or metal.</li>
+        <li>Measures girth (perimeter) at breast height (gbh or P).</li>
+        <li>Diameter calculated as d = P/π (for circular cross-section).</li>
+        <li>Care in usage:
+          <ul>
+            <li>Do not use old/stretchy tapes.</li>
+            <li>Tape must lie flat and perpendicular to tree axis.</li>
+            <li>No knots or turns in tape.</li>
+            <li>Ensure tape does not go over climbers or loose bark.</li>
+            <li>Store tape properly (not rolled when wet or twisted).</li>
+          </ul>
+        </li>
+        <li>Advantages:
+          <ul>
+            <li>Lightweight, portable, easy to carry in the forest.</li>
+            <li>Only one measurement needed, even for irregular trees.</li>
+            <li>Tape contacts entire surface—captures irregularities better than calipers.</li>
+            <li>Direction of measurement is less critical.</li>
+            <li>No need for constant adjustment.</li>
+          </ul>
+        </li>
+        <li>Disadvantages:
+          <ul>
+            <li>Overestimates diameter if bark is rough or tape passes over protuberances/climbers.</li>
+            <li>Slower in dense undergrowth (must walk around tree).</li>
+            <li>May not be at right angles to tree axis, especially if not visible all around.</li>
+            <li>Elasticity of tape may cause errors.</li>
+            <li>Observer may not see entire circumference—knots, loose bark, or climbers may be included.</li>
+            <li>Overestimates cross-sectional area for non-circular trees.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Comparison: Tape vs. Calipers for Non-Circular Trees</h3>
+  <ul>
+    <li>For elliptical cross-sections:
+      <ul>
+        <li>Calipers: area = πab (a = semi-major axis, b = semi-minor axis)</li>
+        <li>Tape: area = (P²)/(4π), where P = perimeter of ellipse = 2π√[(a² + b²)/2]</li>
+        <li>Area by tape &gt; area by calipers (proved mathematically: (a-b)² &gt; 0)</li>
+      </ul>
+    </li>
+    <li>Natural trees often have even more irregular cross-sections, increasing overestimation by tape.</li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> Always specify the method and standard used for diameter measurement in reports.</div>
+</section>
+
+<section>
+  <h2>Lecture 12: Measurement of Tree Attributes – II</h2>
+  <p>
+    Beyond diameter, the height and basal area of trees are critical measurements in forest mensuration, directly influencing volume estimation and stand structure analysis. This lecture details methods for measuring tree height, both direct and indirect, and explains the calculation and significance of basal area at both tree and stand levels. Mastery of these methods enables accurate forest inventory and assessment of stand density or crowding.
+  </p>
+
+  <h3>Tree Height Measurements</h3>
+  <ul>
+    <li>Three key heights:
+      <ul>
+        <li><strong>Bole height:</strong> Height up to the lowest branch of the crown; commercially valuable part.</li>
+        <li><strong>Crown length:</strong> Height from the lowest crown branch to the top.</li>
+        <li><strong>Total height:</strong> Bole height + crown length.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Methods of Measuring Height</h3>
+  <ul>
+    <li><strong>Direct Measurement:</strong>
+      <ul>
+        <li>Place a measuring pole along the trunk and read the length.</li>
+        <li>Climb the tree and drop a weighted string from the top; string length = tree height.</li>
+        <li>Practical only for small or accessible trees.</li>
+      </ul>
+    </li>
+    <li><strong>Indirect Measurement:</strong>
+      <ul>
+        <li>Uses mathematical relationships; two main principles:
+          <ul>
+            <li>Similar triangles</li>
+            <li>Trigonometry</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Indirect Measurement: Similar Triangles</h3>
+  <ul>
+    <li><strong>Stick and Shadow Method:</strong>
+      <ul>
+        <li>Measure the shadow of the tree (x) and a stick of known height (h) (shadow length y).</li>
+        <li>Since sun rays are parallel, triangles formed are similar.</li>
+        <li>Height of tree H = (x/y) × h</li>
+      </ul>
+    </li>
+    <li><strong>Christen’s Hypsometer:</strong>
+      <ul>
+        <li>Cardboard device with a scale and weight for vertical alignment.</li>
+        <li>Place a rod of known length at base of tree, align hypsometer so its top and bottom match tree's top and base in your line of sight.</li>
+        <li>Read scale at the rod's top; use similar triangles to compute tree height.</li>
+        <li>Formula derived: H = H' × h / h', where:
+          <ul>
+            <li>H = tree height</li>
+            <li>H' = length of hypsometer</li>
+            <li>h = length of rod</li>
+            <li>h' = reading from hypsometer</li>
+          </ul>
+        </li>
+        <li>
+          <div class="example-box"><strong>Example:</strong> Staff length (h) = 4 m, hypsometer length (H') = 33 cm, h' = 5.5 cm. H = (33 × 4) / 5.5 = 24 m.</div>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Indirect Measurement: Trigonometry</h3>
+  <ul>
+    <li>Based on right-angled triangles; uses sine, cosine, and tangent functions.</li>
+    <li>Common relations:
+      <ul>
+        <li>sin θ = opposite/hypotenuse</li>
+        <li>cos θ = adjacent/hypotenuse</li>
+        <li>tan θ = opposite/adjacent</li>
+      </ul>
+    </li>
+    <li>To measure height:
+      <ul>
+        <li>Measure horizontal distance (a) from observer to tree base.</li>
+        <li>Measure angle θ from observer to tree top using a protractor or instrument (e.g., Blume Leiss).</li>
+        <li>Height above eye level = a × tan θ</li>
+        <li>Total tree height = a × tan θ + observer’s eye height (h)</li>
+      </ul>
+    </li>
+    <li><strong>Blume Leiss Instrument:</strong>
+      <ul>
+        <li>Optical device with a weighted pointer and scales for θ, tan θ, and a × tan θ for standard distances (10, 20, 30 m).</li>
+        <li>Observer aligns instrument with tree top, presses button to fix pointer, reads scale.</li>
+        <li>Adds eye height to reading for total tree height.</li>
+      </ul>
+    </li>
+    <li>
+      <div class="note-box"><strong>Note:</strong> For accurate results, ensure horizontal distance is measured, and instrument is properly aligned.</div>
+    </li>
+  </ul>
+
+  <h3>Basal Area</h3>
+  <div class="definition-box"><strong>Basal Area:</strong> The area occupied by the cross-section of the tree trunk at breast height, calculated as π/4 × d², where d = dbh.</div>
+  <ul>
+    <li>Used to estimate tree and stand volume (volume = form factor × π/4 × d² × h).</li>
+    <li><strong>Stand Basal Area:</strong> Sum of basal areas of all trees in a stand, usually expressed per hectare.</li>
+  </ul>
+
+  <h3>Significance of Stand Basal Area</h3>
+  <ul>
+    <li>Indicator of stand crowding/density.</li>
+    <li>For the same basal area (e.g., 60 sq ft/acre), fewer large-diameter trees are needed compared to many small-diameter trees.</li>
+    <li>Useful for comparing stands and planning thinning or harvests.</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th>Average Tree Diameter</th>
+        <th>Number of Trees for 60 sq ft/acre Basal Area</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>6 inches</td>
+        <td>Many</td>
+      </tr>
+      <tr>
+        <td>10 inches</td>
+        <td>Fewer</td>
+      </tr>
+      <tr>
+        <td>14 inches</td>
+        <td>Even Fewer</td>
+      </tr>
+      <tr>
+        <td>18 inches</td>
+        <td>Least</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Methods to Measure Stand Basal Area</h3>
+  <ul>
+    <li><strong>Direct Computation:</strong>
+      <ol>
+        <li>Measure dbh of all trees in a sample plot (e.g., 10 × 10 m).</li>
+        <li>Calculate basal area for each tree: π/4 × d² (convert cm to m).</li>
+        <li>Sum basal areas for all trees.</li>
+        <li>Divide by plot area (in ha) to get stand basal area per hectare.</li>
+      </ol>
+      <div class="example-box"><strong>Example:</strong> Three trees (25, 30, 35 cm dbh) in 10 × 10 m plot:
+        <ul>
+          <li>Basal areas: π/4 × 0.25², π/4 × 0.30², π/4 × 0.35² (in m²)</li>
+          <li>Total = 0.216 m²</li>
+          <li>Plot area = 0.01 ha; Stand basal area = 0.216 / 0.01 = 21.6 m²/ha</li>
+        </ul>
+      </div>
+    </li>
+    <li><strong>Spacing Factor Method:</strong>
+      <ul>
+        <li>Spacing factor = average distance between trees / average dbh</li>
+        <li>Plot stand basal area against spacing factor; relationship is inverse S-shaped.</li>
+        <li>High spacing factor (trees far apart or small dbh) → low stand basal area</li>
+        <li>Low spacing factor (trees close or large dbh) → high stand basal area</li>
+        <li>
+          <div class="example-box"><strong>Example:</strong> Average dbh = 20 cm; average spacing = 5 m (500 cm); spacing factor = 500 / 20 = 25. Use curve to estimate stand basal area (~12–13 m²/ha).</div>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Summary</h3>
+  <ul>
+    <li>Tree height can be measured directly (pole, string) or indirectly (similar triangles, trigonometry).</li>
+    <li>Basal area is a key metric for individual trees and stands, used for estimating volume and assessing crowding.</li>
+    <li>Stand basal area can be measured by direct computation or by the spacing factor method.</li>
+  </ul>
+</section>
+
+<section class="key-points">
+  <h2>Key Points to Remember for Exam</h2>
+  <ul>
+    <li>Forest mensuration is the science of measuring trees and forest stands.</li>
+    <li>Tree form is mathematically represented by y² = kxⁿ, with n = 1 (paraboloid), 2 (cone), or 3 (neiloid).</li>
+    <li>The three portions of a tree form: top (conical), middle (paraboloid), bottom (neiloid).</li>
+    <li>Taper = (change in diameter) / (change in height); dimensionless, usually in cm/m.</li>
+    <li>Form factor (f) = volume of tree / volume of cylinder with same height and diameter.</li>
+    <li>Absolute form factor uses diameter at base; false form factor uses diameter at breast height (1.3 or 1.37 m).</li>
+    <li>True form factor uses diameter at 10% of tree height.</li>
+    <li>Form quotient = diameter at upper location / diameter at lower location (e.g., d₀.₅h / dbh).</li>
+    <li>False form quotient uses breast height; true form quotient uses 10% height as denominator.</li>
+    <li>Standard breast height is 1.3 m (most countries), 1.37 m (USA), 1.2 m (Japan/Korea).</li>
+    <li>Diameter over bark (dob) = diameter under bark (dub) + 2 × bark thickness (tb).</li>
+    <li>On slopes, measure diameter at breast height on the uphill side.</li>
+    <li>For irregular stems, average readings above and below breast height.</li>
+    <li>For buttressed trees, measure above the buttress.</li>
+    <li>For forking below breast height, treat as two trees; above, as one tree.</li>
+    <li>Calipers provide direct diameter readings; tape measures girth, diameter calculated as d = P/π.</li>
+    <li>Tape overestimates area for non-circular or irregular trees; calipers are more accurate for area.</li>
+    <li>Tree height can be measured directly (pole, string) or indirectly (shadow/stick, hypsometer, trigonometry).</li>
+    <li>Christen’s hypsometer uses similar triangles; formula: H = H' × h / h'.</li>
+    <li>Trigonometric method: height = (distance to tree) × tan θ + observer’s eye height.</li>
+    <li>Basal area of tree = π/4 × d² (d in meters).</li>
+    <li>Stand basal area = sum of basal areas per unit area (usually per hectare).</li>
+    <li>Spacing factor = average distance between trees / average dbh; inversely related to stand basal area.</li>
+    <li>Metzger’s beam theory: tree stem is a cantilever beam; predicts cubic paraboloid form (d³ = kL).</li>
+    <li>Stand basal area is a better indicator of crowding than number of trees per area.</li>
+  </ul>
+</section>
+  </div>
+</body>
+</html>

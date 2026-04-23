@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 10 Notes — Forest Management</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      background: #f7f8fa;
+      color: #1a1a1a;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+    .page { max-width: 860px; margin: 0 auto; padding: 48px 28px 120px; }
+
+    .week-badge {
+      display: inline-block; background: #166534; color: #fff;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 16px;
+    }
+    h1 { font-size: 32px; font-weight: 800; color: #111; line-height: 1.2; margin-bottom: 8px; }
+    .subtitle {
+      font-size: 16px; color: #6b7280; margin-bottom: 40px;
+      padding-bottom: 32px; border-bottom: 2px solid #e5e7eb;
+    }
+
+    h2 {
+      font-size: 22px; font-weight: 700; color: #111;
+      margin: 48px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #d1fae5;
+    }
+    h3 { font-size: 17px; font-weight: 700; color: #166534; margin: 26px 0 10px; }
+
+    p  { font-size: 15px; color: #374151; margin: 11px 0; }
+    ul, ol { margin: 11px 0 11px 24px; }
+    li { font-size: 15px; color: #374151; margin-bottom: 7px; line-height: 1.65; }
+    strong { font-weight: 700; color: #111; }
+
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    th { background: #166534; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+    td { padding: 9px 14px; border-bottom: 1px solid #e5e7eb; color: #374151; }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    .definition-box {
+      background: #eff6ff; border-left: 4px solid #3b82f6;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0;
+      font-size: 15px; color: #1e40af;
+    }
+    .example-box {
+      background: #fefce8; border-left: 4px solid #eab308;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0;
+      font-size: 15px; color: #713f12;
+    }
+    .note-box {
+      background: #fff7ed; border-left: 4px solid #f97316;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0;
+      font-size: 15px; color: #9a3412;
+    }
+
+    section.key-points {
+      background: #f0fdf4; border: 2px solid #166534;
+      border-radius: 12px; padding: 28px 32px; margin: 52px 0 0;
+    }
+    section.key-points h2 {
+      color: #14532d; font-size: 18px; margin-top: 0;
+      padding-bottom: 10px; border-bottom: 2px solid #bbf7d0;
+    }
+    section.key-points li { color: #166534; font-size: 15px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <span class="week-badge">Week 10</span>
+    <h1>Forests and Their Management</h1>
+    <p class="subtitle">NPTEL Study Notes &nbsp;·&nbsp; Seed Collection, Nursery Techniques, Planting and Tending</p>
+    <p>
+  <strong>Overview:</strong> <br>
+  This week’s module on Silvicultural Practices covers the foundational techniques essential for successful forest regeneration and management. The three lectures—Seed Collection and Treatment, Nursery Techniques, and Planting and Tending—guide students through the full cycle of artificial regeneration, from obtaining and preparing seeds, to raising healthy seedlings in nurseries, and finally, to establishing and tending plantations in the field. Mastery of these steps ensures high survival rates, optimal plant growth, and efficient resource use, which are critical for both production forestry and ecological restoration. Understanding these practices is vital for any forestry professional or student aiming to implement effective forest management plans.
+</p>
+
+<section>
+  <h2>Lecture 28: Seed Collection and Treatment</h2>
+  <p>
+    Seed collection and treatment form the crucial first steps in the artificial regeneration of forests. The quality and viability of seeds directly influence the success of subsequent nursery and planting operations. This lecture explores the biology of seeds, criteria for selecting good seeds, methods for estimating seed requirements, and the various techniques for collecting, processing, testing, storing, and treating seeds. Mastery of these concepts ensures high germination rates, genetic diversity, and robust seedling production, all of which are foundational for sustainable forest management.
+  </p>
+
+  <h3>What is a Seed?</h3>
+  <div class="definition-box"><strong>Seed:</strong> An embryonic plant enclosed in an outer protective coating.</div>
+  <ul>
+    <li>Contains an embryonic plant, not fully developed.</li>
+    <li>Protected by a tough, typically indigestible seed coat.</li>
+    <li>Seed coat protects the embryo from predation and digestion.</li>
+    <li>Endosperm provides food until the seedling can photosynthesize.</li>
+    <li>Cotyledons are the embryonic leaves; hypocotyl is below cotyledons.</li>
+  </ul>
+
+  <h3>Characteristics of Good Seeds</h3>
+  <ul>
+    <li>Well ripened and healthy (not infested by insects or fungi).</li>
+    <li>Pure and free from inert materials (dirt, twigs, leaves) and weed seeds.</li>
+    <li>Viable and with good germination capacity (living seeds only).</li>
+    <li>Uniform in structure and appearance (important for mechanical sowing).</li>
+    <li>Free from damage, not broken, uninfected by pests or diseases.</li>
+  </ul>
+
+  <h3>Estimating Seed Requirements</h3>
+  <ul>
+    <li>Depends on:
+      <ul>
+        <li>Number of plants required (including replacements for casualties, typically 10-15%).</li>
+        <li>Germination percentage of seeds.</li>
+        <li>Loss in pricking out (damage during transplanting seedlings from germination bed to pots).</li>
+        <li>Mortality in seedling containers or during transplanting.</li>
+        <li>Loss due to culling (removal of weak or undesirable seedlings).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Formula:</strong> <br>
+      Number of seeds required = (Number of seedlings required for planting, including replacements) / (Survival factor)
+    </li>
+    <li>
+      Survival factor = Germination % × Pricking loss factor × Mortality factor × Culling loss factor
+    </li>
+    <li>
+      <div class="example-box"><strong>Example:</strong> If 1000 plants are needed, with 10% replacement (1100 total), and factors are: germination 0.8, pricking loss 0.9, mortality 0.9, culling 0.99, then survival factor = 0.8×0.9×0.9×0.99=0.64. Seeds required = 1100/0.64 = 1718 (~1800 seeds).</div>
+    </li>
+    <li>
+      <strong>Seed quantity (kg):</strong> Number of seeds required / Number of seeds per kg
+    </li>
+  </ul>
+
+  <h3>Seed Collection: Timing and Methods</h3>
+  <ul>
+    <li>Collect during seed years (years of heavy seed production).</li>
+    <li>Ideal seeds are mature but still on the tree (not fallen, to avoid contamination).</li>
+    <li>
+      <strong>Methods to determine maturity:</strong>
+      <ul>
+        <li>
+          <strong>Laboratory Methods:</strong>
+          <ul>
+            <li>Maximum dry weight measurement (collect samples over time, measure when weight stabilizes).</li>
+            <li>Chemical analysis of fat and nitrogen content (compare to mature seed values).</li>
+            <li>X-ray radiographs after soaking in barium chloride (shows embryo development).</li>
+            <li>Moisture content of fruits.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Field Methods:</strong>
+          <ul>
+            <li>Density and size of fruits.</li>
+            <li>Color change in fruits (e.g., mango turns yellow/orange/red when mature).</li>
+            <li>Visual examination of seed contents after cutting (for large seeds).</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>
+      <strong>Tree Selection for Seed Collection:</strong>
+      <ul>
+        <li>Collect from dominant or co-dominant trees (better sunlight, more viable seeds).</li>
+        <li>Collect from at least 10 trees, preferably 25-50, to ensure genetic diversity and avoid inbreeding depression.</li>
+        <li>Collect from trees far apart to avoid half-siblings or parent-offspring seeds.</li>
+        <li>Mark individual trees before collection for record-keeping.</li>
+        <li>Collect roughly equal numbers from each tree.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Operational Requirements:</strong>
+      <ul>
+        <li>Organize trained collection teams.</li>
+        <li>Arrange transport (some seeds have short viability).</li>
+        <li>Prepare equipment (poles, bags, etc.).</li>
+        <li>Maintain records and permits for movement.</li>
+        <li>Organize rapid seed extraction from fruits (e.g., mango seeds must be depulped, washed, and dried quickly).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Seed Collection Techniques</h3>
+  <ul>
+    <li>Natural seed fall (collect seeds/fruits from sheets placed under trees at frequent intervals).</li>
+    <li>Manual or mechanical shaking (for tall/thin trees, shake to dislodge mature fruits).</li>
+    <li>Tree funnels (cloth funnels for lightweight seeds).</li>
+    <li>Raiding animal caches (squirrels, ants; mainly for research).</li>
+    <li>Direct plucking (climb and pluck mature fruits).</li>
+    <li>Collection by cutting, breaking, or sawing (only if tree is to be felled for other reasons).</li>
+  </ul>
+
+  <h3>Seed Processing Operations</h3>
+  <ul>
+    <li>Depulping (remove pulp, wash, and dry seeds to reduce moisture and food for pests/pathogens).</li>
+    <li>Drying (under shade, sun, or artificial kiln/dryer, depending on species sensitivity).</li>
+    <li>Dewinging (remove wings from seeds where present, e.g., for easier handling in nurseries).</li>
+    <li>Hand picking of large impurities (twigs, leaves, stones, other seeds).</li>
+    <li>Threshing (separate heavy seeds from lighter impurities).</li>
+    <li>Sieving (mesh to separate seeds by size) and blowing (fan to remove lighter impurities).</li>
+    <li>Grading (sort seeds by size, color, coat appearance for uniformity).</li>
+  </ul>
+
+  <h3>Seed Testing</h3>
+  <ul>
+    <li>
+      <strong>Objectives:</strong>
+      <ul>
+        <li>Confirm genuineness (species identity).</li>
+        <li>Check purity (absence of debris, inert matter, or other species).</li>
+        <li>Assess viability and vigour.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Methods:</strong>
+      <ul>
+        <li>Cutting test (cut seeds to examine embryo development).</li>
+        <li>Physical tests: winnowing (density separation), flotation (viable seeds sink, infested seeds float).</li>
+        <li>Chemical test: TTZ (2,3,5-triphenyl tetrazolium chloride/bromide) stains living tissues red.</li>
+        <li>Germination test (actual germination on moist paper; count % germinated).</li>
+        <li>X-ray test (barium chloride and X-ray to distinguish living/non-living tissue).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Parameters:</strong>
+      <ul>
+        <li>Germination percent: (Number of seeds germinated / Total seeds tested) × 100</li>
+        <li>Germination energy: % of seeds germinated up to the peak germination period.</li>
+      </ul>
+    </li>
+    <li>
+      <div class="note-box"><strong>Note:</strong> Germination tests may take weeks for some species; chemical or X-ray tests are faster alternatives.</div>
+    </li>
+  </ul>
+
+  <h3>Seed Storage</h3>
+  <ul>
+    <li>
+      <strong>Seed Longevity Types:</strong>
+      <ul>
+        <li>Microbiotic: short lifespan</li>
+        <li>Mesobiotic: medium lifespan</li>
+        <li>Macrobiotic: long lifespan</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Seed Categories:</strong>
+      <ul>
+        <li>
+          <div class="definition-box"><strong>Orthodox Seeds:</strong> Can be dried to ~5% moisture and stored at low/sub-freezing temperatures for long periods (e.g., grass seeds).</div>
+        </li>
+        <li>
+          <div class="definition-box"><strong>Recalcitrant Seeds:</strong> Cannot survive drying below high moisture content; cannot be stored long-term (e.g., sal seeds).</div>
+        </li>
+      </ul>
+    </li>
+    <li>
+      <strong>Storage Conditions:</strong>
+      <ul>
+        <li>Store mature, undamaged, viable seeds.</li>
+        <li>Low oxygen, low temperature, low moisture, low light environments.</li>
+        <li>Use airtight bins in dry, cool places.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Seed Certification</h3>
+  <ul>
+    <li>
+      <div class="definition-box"><strong>Seed Certificate:</strong> Document verifying genuineness of species/variety, year of collection, origin/provenance, purity, germinative capacity, and other relevant information, typically issued by a third-party agency.</div>
+    </li>
+  </ul>
+
+  <h3>Seed Treatment Methods</h3>
+  <ul>
+    <li>Cold water treatment (soak in room temperature water for a few hours; used for amla, khair, pine).</li>
+    <li>Hot water treatment (soak in hot water; used for Cassia, Albizia).</li>
+    <li>Boiling water treatment (pour boiling water, let cool; for very hard seed coats).</li>
+    <li>Wet and dry treatment (alternate soaking and drying; used for teak).</li>
+    <li>Acid or mechanical scarification (break seed coat with acid or abrasives; for arjun, etc.).</li>
+    <li>Shell cracking (manual cracking for very hard-coated seeds, e.g., ber).</li>
+    <li>Cow dung slurry treatment (bury seeds in cow dung to soften coat; used for harra, bakain).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Lecture 29: Nursery Techniques</h2>
+  <p>
+    Nursery techniques are the backbone of successful forest regeneration, providing controlled environments for raising healthy, vigorous seedlings. This lecture details the advantages of nurseries over direct field sowing, the ideal site selection and layout for nurseries, types of beds and growing media, sowing methods, and essential care operations. It also introduces advanced propagation techniques such as plug trays, mist chambers, and tissue culture, all of which contribute to higher survival rates and uniform crop establishment in the field.
+  </p>
+
+  <h3>Definition and Importance of Nurseries</h3>
+  <div class="definition-box"><strong>Nursery:</strong> A production unit where forest seedlings are grown.</div>
+  <ul>
+    <li>Primary purpose: production of seedlings (not research or other purposes).</li>
+    <li>Allows intensive management in a small area.</li>
+    <li>Essential for artificial regeneration and afforestation projects.</li>
+  </ul>
+
+  <h3>Advantages of Raising Plants in Nurseries</h3>
+  <ul>
+    <li>Grow and maintain large numbers of plants per unit area (high density, efficient land use).</li>
+    <li>More effective raising of small/expensive hybrid seeds due to better care.</li>
+    <li>Increase germination percentage and seedling vigour (optimal conditions).</li>
+    <li>Better management with reduced care, cost, and maintenance due to small area.</li>
+    <li>Easy manipulation of growing conditions (shade, irrigation, etc.).</li>
+    <li>Better and more uniform crop growth in the field (select vigorous, healthy seedlings).</li>
+    <li>Allows off-season sowing (manipulate conditions for early establishment).</li>
+    <li>Lower seed requirement due to reduced mortality and better protection.</li>
+    <li>Easy management of insects, pests, diseases, and weeds (close proximity).</li>
+  </ul>
+
+  <h3>Nursery Site Selection (Siting Factors)</h3>
+  <ul>
+    <li>Even topography (flat land for easy management and irrigation).</li>
+    <li>Loamy sandy soil with high organic matter (best for most plants).</li>
+    <li>Good availability of water (for irrigation).</li>
+    <li>Good drainage (avoid waterlogging).</li>
+    <li>Ease of transportation (near roads for easy seedling transport).</li>
+    <li>Easy and cheap availability of labour (nursery work is labour-intensive).</li>
+    <li>Protection from animals (fencing/walls required).</li>
+    <li>Proximity to markets or plantation sites (reduce transport costs).</li>
+    <li>Pollution-free area (dust/pollutants reduce photosynthesis).</li>
+  </ul>
+
+  <h3>Nursery Layout and Fencing</h3>
+  <ul>
+    <li>Nursery includes beds (for raising seedlings), shade trees, roads/paths, water source (well/tube well), storage room, guard hut, fencing, and road connection.</li>
+    <li>
+      <strong>Fencing Types:</strong>
+      <ul>
+        <li>Barbed wire (common, cheap).</li>
+        <li>Chain link fence.</li>
+        <li>Stone wall.</li>
+        <li>Wooden wall.</li>
+        <li>Brushwood (barbed) fence (made from thorny branches/twigs).</li>
+        <li>Live (green) fence (e.g., agave, opuntia).</li>
+      </ul>
+    </li>
+    <li>Boards for public information (nursery as plant sale point).</li>
+    <li>Nurseries may be department-run or managed by Joint Forest Management Committees.</li>
+  </ul>
+
+  <h3>Nursery Beds</h3>
+  <div class="definition-box"><strong>Bed:</strong> A land made free of weeds, stumps, stones, pebbles, etc., used for sowing seeds to raise seedlings or for vegetative propagation.</div>
+  <ul>
+    <li>
+      <strong>Types of Beds:</strong>
+      <ul>
+        <li>Sunken bed (below ground level): used in dry seasons/windy areas to conserve moisture.</li>
+        <li>Flat bed (at ground level): used in average conditions.</li>
+        <li>Raised bed (above ground level): used in wet seasons to prevent waterlogging.</li>
+      </ul>
+    </li>
+    <li>Plastic sheets may be placed below polybags to prevent root penetration into soil.</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th>Bed Type</th>
+        <th>Position</th>
+        <th>Best Use</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sunken</td>
+        <td>Below ground</td>
+        <td>Dry/windy seasons</td>
+      </tr>
+      <tr>
+        <td>Flat</td>
+        <td>Ground level</td>
+        <td>Average conditions</td>
+      </tr>
+      <tr>
+        <td>Raised</td>
+        <td>Above ground</td>
+        <td>Wet/rainy seasons</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Soil and Seed Treatment in Nursery</h3>
+  <ul>
+    <li>
+      <strong>Soil Treatments:</strong>
+      <ul>
+        <li>Soil solarisation (spread, break lumps, expose to sun/UV to reduce pathogens).</li>
+        <li>Chemical treatments: formaldehyde (formalin), fungicides (captan, thiram), insecticides (chloropyriphos), bio-agents (Trichoderma fungus).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Seed Treatments:</strong>
+      <ul>
+        <li>Soaking in cold/hot/boiling water.</li>
+        <li>Acid/mechanical scarification.</li>
+        <li>Treatment with fungicides and/or insecticides.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Growing Media</h3>
+  <ul>
+    <li>
+      <strong>Germination Medium:</strong> Usually plain sand (for initial germination).
+    </li>
+    <li>
+      <strong>Growing Medium:</strong> Combination of soil, sand, compost, and additives (moss, peat, coco-peat, vermiculite, perlite, sawdust).
+    </li>
+    <li>
+      <strong>Potting Medium:</strong> Used in pots/polybags; typical ratio is 1:1:1 (sand:soil:compost or farmyard manure).</li>
+  </ul>
+
+  <h3>Sowing Methods</h3>
+  <ul>
+    <li>
+      <strong>Broadcasting:</strong> Seeds scattered by hand over the bed (may result in uneven density).
+    </li>
+    <li>
+      <strong>Line Sowing:</strong> Grooves made in bed, seeds placed at intervals; allows control over spacing and density.
+    </li>
+    <li>
+      <strong>Plug Trays:</strong> Plastic trays with multiple small containers ("plugs"); each filled with potting medium and seeded individually (can be mechanized).
+    </li>
+    <li>
+      <strong>Manual Sowing:</strong> Worker makes a hole in pot/polybag, places seed at depth 1-2 times seed size.
+    </li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> Seeds should be sown at a depth of 1-2 times their size—not too deep or shallow.</div>
+
+  <h3>Nursery Operations and Care</h3>
+  <ul>
+    <li>
+      <strong>Handling:</strong> Hold pots from the base, not by the plant; place upright to ensure proper root orientation (roots are positively geotropic).
+    </li>
+    <li>
+      <strong>Thinning:</strong> Reduce plant density to avoid competition and "whipping" (tall, weak stems).
+    </li>
+    <li>
+      <strong>Watering:</strong> Must be adequate—not too little or too much (avoid waterlogging).
+    </li>
+    <li>
+      <strong>Weeding:</strong> Remove unwanted plants from beds and polybags.
+    </li>
+    <li>
+      <strong>Hardening:</strong> Gradually reduce watering and increase exposure to sunlight to acclimatize plants for field conditions.
+    </li>
+    <li>
+      <strong>Staking:</strong> Provide support to weak seedlings by tying them to stakes.
+    </li>
+    <li>
+      <strong>Clipping:</strong> Trim roots that extend beyond polybags to prevent rotting.
+    </li>
+    <li>
+      <strong>Disease/Pest Control:</strong> Use insecticides, pesticides as needed.
+    </li>
+    <li>
+      <strong>Grading:</strong> Group plants of similar size and vigour for sale or planting.
+    </li>
+    <li>
+      <strong>Transportation:</strong> Use tractors, trolleys, or trucks with shelves; ensure sufficient spacing to avoid damage.
+    </li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> Overcrowding leads to "whipping"—tall, weak, unstable seedlings.</div>
+
+  <h3>Innovations and Advanced Techniques</h3>
+  <ul>
+    <li>
+      <strong>Raised Iron Beds:</strong> Iron stands with polybags placed above ground; reduces pathogen exposure from soil.
+    </li>
+    <li>
+      <strong>Greenhouses:</strong> Controlled climate (warmer, for cold areas); plastic or glass enclosures.
+    </li>
+    <li>
+      <strong>Mist Chambers:</strong> Rooms with near 100% humidity (for vegetative propagation/cuttings without roots).
+    </li>
+    <li>
+      <strong>Tissue Culture:</strong> Parenchymal tissues raised in sterile agar media in bottles; rapid vegetative propagation.
+    </li>
+    <li>
+      <strong>Cuttings:</strong> Stems treated with rooting hormones (e.g., eucalyptus in Punjab) to produce new plants.
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2>Lecture 30: Planting and Tending</h2>
+  <p>
+    Planting and tending are the final and most visible stages of artificial regeneration. This lecture covers the identification of suitable planting sites, pre-planting surveys, site preparation, pit digging, planting techniques, and essential tending operations to ensure high survival rates and optimal growth. Attention to these details ensures that forest plantations are productive, sustainable, and meet both ecological and economic objectives.
+  </p>
+
+  <h3>Areas Available for Planting</h3>
+  <ul>
+    <li>Recently clear-felled areas (after clear felling, natural regeneration is rarely possible).</li>
+    <li>Areas where forest cover is to be increased (understocked forests, for optimal space utilization or higher timber/carbon output).</li>
+    <li>Open areas (wastelands, panchayati lands, revenue lands, etc.).</li>
+    <li>Alongside roads, canals, railway lines (avenue plantations for shade and land utilization).</li>
+    <li>Urban plantations (city beautification).</li>
+    <li>Agroforestry and farm forestry areas.
+      <ul>
+        <li>
+          <div class="definition-box"><strong>Agroforestry:</strong> Integration of forestry and agriculture for dual revenue (e.g., mango trees with turmeric crop).</div>
+        </li>
+        <li>
+          <div class="definition-box"><strong>Farm Forestry:</strong> Trees planted on farms primarily for self-consumption (fruits, fuelwood), not for revenue.</div>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Considerations Before Planting</h3>
+  <ul>
+    <li>Availability of sufficient and suitable area (fertility, rainfall, not too dry/wet).</li>
+    <li>Accessibility during monsoon (main planting season).</li>
+    <li>Availability of labour (planting is labour-intensive).</li>
+  </ul>
+
+  <h3>Soil Profile Mapping</h3>
+  <ul>
+    <li>Dig soil profile pits (usually 1.75 m deep) at intervals across the site.</li>
+    <li>Classify zones by soil depth:
+      <ul>
+        <li>Zone I: &lt;10 cm (refractory, not suitable for trees).</li>
+        <li>Zone II: 10–30 cm (marginal, mainly for pasture, some trees).</li>
+        <li>Zone III: &gt;30 cm (best for tree planting).</li>
+      </ul>
+    </li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th>Zone</th>
+        <th>Soil Depth</th>
+        <th>Recommended Use</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>I</td>
+        <td>&lt;10 cm</td>
+        <td>Not planted (refractory)</td>
+      </tr>
+      <tr>
+        <td>II</td>
+        <td>10–30 cm</td>
+        <td>Pasture + some trees</td>
+      </tr>
+      <tr>
+        <td>III</td>
+        <td>&gt;30 cm</td>
+        <td>Tree planting</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Pre-Planting Survey and Treatment Map</h3>
+  <ul>
+    <li>Survey to identify areas to be planted and left unplanted (research, conservation, unsuitable zones).</li>
+    <li>Species selection based on slope, aspect (south-facing gets more sun), moisture, and site conditions.</li>
+    <li>Site preparation planning (contour trenches, pit digging, soil addition as needed).</li>
+    <li>Layout of roads, inspection paths, fire lines, water points for future management.</li>
+    <li>Construction of treatment map (combines layout, slope, soil depth, fertility, etc.).</li>
+    <li>Demarcate zones on the ground using stakes, painted rocks, etc.</li>
+  </ul>
+
+  <h3>Site Preparation</h3>
+  <ul>
+    <li>Clear site of unwanted vegetation (invasives, diseased trees, etc.).</li>
+    <li>Soil and moisture conservation works (brushwood dams, check dams, loose stone/boulder/gabion dams, soil plugs, etc.).</li>
+    <li>Drainage channels in waterlogged areas.</li>
+    <li>Fencing (barbed wire, chain link, stone wall, cattle proof trench (CPT), live hedges).</li>
+    <li>
+      <div class="definition-box"><strong>Cattle Proof Trench (CPT):</strong> Trench with adjacent mound to prevent cattle entry.</div>
+    </li>
+  </ul>
+
+  <h3>Staking</h3>
+  <div class="definition-box"><strong>Staking:</strong> Marking planting or soil working spots on the land using stakes (branches, bamboo, painted stones, plough marks).</div>
+  <ul>
+    <li>Ensures uniform spacing based on plantation objectives (fuelwood, pasture, etc.).</li>
+    <li>Spacing depends on site fertility, species, growth rate, and light requirements.</li>
+  </ul>
+
+  <h3>Soil Working and Pit Digging</h3>
+  <ul>
+    <li>
+      <strong>Methods:</strong>
+      <ul>
+        <li>Ploughing whole land or strips (machine or manual).</li>
+        <li>Pit digging (labour-intensive, preferred in India).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Standard Pit Sizes:</strong>
+      <ul>
+        <li>30×30×30 cm (1 ft cube)</li>
+        <li>45×45×45 cm (1.5 ft cube)</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Types of Pits:</strong>
+      <ul>
+        <li>Ordinary pit (simple cube).</li>
+        <li>Saucer pit (circular, sloped sides to collect more rainwater; for dry areas).</li>
+        <li>Crescent edge pit (pit with crescent mound upslope; for sloping/drier areas).</li>
+        <li>Ring pit (pit surrounded by ring trench; moisture conservation and animal deterrence).</li>
+        <li>Ridge and ditch (ridge and adjacent ditch; two plants per unit, insurance against variable rainfall).</li>
+        <li>Contour trenches (continuous or staggered; for slopes, moisture retention, erosion control).</li>
+        <li>Mound pit (raised mound above pit; for waterlogged areas).</li>
+      </ul>
+    </li>
+    <li>
+      <div class="note-box"><strong>Note:</strong> Larger pits increase friability and moisture retention, leading to better plant growth.</div>
+    </li>
+    <li>
+      <div class="example-box"><strong>Example:</strong> Pits are dug in April–June (before monsoon); topsoil and subsoil are kept separate and replaced in order during planting.</div>
+    </li>
+  </ul>
+
+  <h3>Planting Operations</h3>
+  <ul>
+    <li>
+      <strong>Planting Seasons:</strong>
+      <ul>
+        <li>Monsoon (most common)</li>
+        <li>Pre-monsoon (where pre-monsoon showers occur)</li>
+        <li>Winter/spring (where winter/spring rains occur; winter planting preferred in cold areas for dormancy)</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Steps:</strong>
+      <ol>
+        <li>Remove polybag from seedling (without breaking soil ball or exposing roots).</li>
+        <li>Place seedling in pit, ensuring collar is at ground level (use topsoil to adjust height).</li>
+        <li>Fill pit first with topsoil, then subsoil.</li>
+        <li>Compress soil around plant (not too much or too little).</li>
+      </ol>
+    </li>
+    <li>
+      <div class="note-box"><strong>Note:</strong> Training of labour is essential to avoid errors (e.g., planting with polybag, improper collar depth, soil compaction issues).</div>
+    </li>
+  </ul>
+
+  <h3>Tending Operations</h3>
+  <ul>
+    <li>
+      <strong>Watering:</strong> Essential in arid/semiarid regions and for fast-growing/urban plantations.
+    </li>
+    <li>
+      <strong>Fertilizer:</strong> Generally not required (nursery soil ball contains nutrients; slow tree growth; only used for fast-growing species or poor soils).
+    </li>
+    <li>
+      <strong>Weeding:</strong>
+      <ul>
+        <li>Complete weeding: all weeds removed (labour/cost intensive).</li>
+        <li>Strip weeding: weeds removed in strips along planting lines.</li>
+        <li>Circular weeding: weeds removed in circles around each plant.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Soil Loosening:</strong> With weeding, to break weed rootstock and improve aeration.</li>
+    <li>
+      <strong>Beating up of casualties:</strong> Replace dead plants with new ones.</li>
+    <li>
+      <strong>Singling:</strong> Remove extra shoots (to prevent forking; important for timber species and coppice regeneration).</li>
+    <li>
+      <strong>Mulching:</strong> Add organic/inorganic matter (leaves, sawdust, polythene) on soil surface to conserve moisture and improve soil quality.</li>
+    <li>
+      <strong>Record Keeping:</strong> Maintain plantation journal (site/species selection, pit digging, planting, tending operations, etc.).</li>
+  </ul>
+</section>
+
+<section class="key-points">
+  <h2>Key Points to Remember for Exam</h2>
+  <ul>
+    <li>A seed is an embryonic plant enclosed in a protective outer coating.</li>
+    <li>Good seeds are well-ripened, healthy, pure, viable, uniform, and undamaged.</li>
+    <li>Casualty replacement in plantations is typically 10–15% of planted stock.</li>
+    <li>Number of seeds required = (Seedlings required + replacements) / (Germination % × Pricking loss factor × Mortality factor × Culling loss factor).</li>
+    <li>Germination percentage is calculated as (number germinated/total tested) × 100.</li>
+    <li>Seed collection should be from at least 10, preferably 25–50, dominant/co-dominant trees.</li>
+    <li>Orthodox seeds can be dried to ~5% moisture and stored long-term; recalcitrant seeds cannot.</li>
+    <li>Seed storage should be in low oxygen, low temperature, low moisture, and low light conditions.</li>
+    <li>Seed certification provides information on species, variety, year, origin, purity, and germinative capacity.</li>
+    <li>Sunken beds are used in dry/windy areas; raised beds in wet/rainy seasons; flat beds in average conditions.</li>
+    <li>Potting medium for polybags is typically a 1:1:1 ratio of sand, soil, and compost or farmyard manure.</li>
+    <li>Seeds should be sown at a depth of 1–2 times their size.</li>
+    <li>Hardening is the gradual exposure of nursery plants to harsher conditions before field planting.</li>
+    <li>Plug trays and tissue culture are advanced nursery propagation techniques.</li>
+    <li>Soil profile mapping divides land into zones: &lt;10 cm (refractory), 10–30 cm (pasture/some trees), &gt;30 cm (tree planting).</li>
+    <li>Standard pit sizes are 30×30×30 cm or 45×45×45 cm.</li>
+    <li>Staking ensures uniform spacing and is done with sticks, stones, or plough marks.</li>
+    <li>Ring pits and crescent edge pits are for moisture conservation and animal deterrence.</li>
+    <li>Planting should maintain collar depth at ground level and avoid breaking soil ball or exposing roots.</li>
+    <li>Weeding can be complete, strip, or circular; circular weeding is least labour-intensive.</li>
+    <li>Beating up is the replacement of dead plants; singling removes extra shoots to prevent forking.</li>
+    <li>Mulching conserves soil moisture and improves soil quality.</li>
+    <li>Plantation journals must document all major operations and decisions.</li>
+    <li>Cattle proof trench (CPT) is an effective fencing method in plantations.</li>
+    <li>Nurseries allow off-season sowing and lower seed requirements due to better management.</li>
+  </ul>
+</section>
+  </div>
+</body>
+</html>

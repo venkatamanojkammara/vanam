@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 5 Notes — Forest Management</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      background: #f7f8fa;
+      color: #1a1a1a;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+    .page { max-width: 860px; margin: 0 auto; padding: 48px 28px 120px; }
+
+    .week-badge {
+      display: inline-block; background: #166534; color: #fff;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 16px;
+    }
+    h1 { font-size: 32px; font-weight: 800; color: #111; line-height: 1.2; margin-bottom: 8px; }
+    .subtitle {
+      font-size: 16px; color: #6b7280; margin-bottom: 40px;
+      padding-bottom: 32px; border-bottom: 2px solid #e5e7eb;
+    }
+
+    h2 {
+      font-size: 22px; font-weight: 700; color: #111;
+      margin: 48px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #d1fae5;
+    }
+    h3 { font-size: 17px; font-weight: 700; color: #166534; margin: 26px 0 10px; }
+
+    p  { font-size: 15px; color: #374151; margin: 11px 0; }
+    ul, ol { margin: 11px 0 11px 24px; }
+    li { font-size: 15px; color: #374151; margin-bottom: 7px; line-height: 1.65; }
+    strong { font-weight: 700; color: #111; }
+
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    th { background: #166534; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+    td { padding: 9px 14px; border-bottom: 1px solid #e5e7eb; color: #374151; }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    .definition-box {
+      background: #eff6ff; border-left: 4px solid #3b82f6;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0;
+      font-size: 15px; color: #1e40af;
+    }
+    .example-box {
+      background: #fefce8; border-left: 4px solid #eab308;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0;
+      font-size: 15px; color: #713f12;
+    }
+    .note-box {
+      background: #fff7ed; border-left: 4px solid #f97316;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0;
+      font-size: 15px; color: #9a3412;
+    }
+
+    section.key-points {
+      background: #f0fdf4; border: 2px solid #166534;
+      border-radius: 12px; padding: 28px 32px; margin: 52px 0 0;
+    }
+    section.key-points h2 {
+      color: #14532d; font-size: 18px; margin-top: 0;
+      padding-bottom: 10px; border-bottom: 2px solid #bbf7d0;
+    }
+    section.key-points li { color: #166534; font-size: 15px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <span class="week-badge">Week 5</span>
+    <h1>Forests and Their Management</h1>
+    <p class="subtitle">NPTEL Study Notes &nbsp;·&nbsp; Classical Tools, Photogrammetry, LiDAR</p>
+    <p>
+  <strong>Overview:</strong> <br>
+  Week 5 of "Forests and Their Management" delves into the essential tools and techniques for forest surveying, spanning from classical approaches to advanced remote sensing technologies. Students will gain a thorough understanding of classical surveying instruments and methods, the science and applications of photogrammetry, and the principles and modern uses of LiDAR. Mastery of these topics is crucial for accurate forest mapping, resource assessment, and management planning. The lectures emphasize not just the technical aspects, but also the practical implications and decision-making processes in forest management.
+</p>
+
+<section>
+  <h2>Lecture 13: Classical Tools</h2>
+  <p>
+    This lecture introduces the foundational concepts of forest surveying, focusing on classical tools and methods. Surveying is a critical activity in forestry, as it allows for the accurate measurement and representation of both natural and manmade features within a landscape. Understanding these classical tools is essential, as they form the basis for more advanced surveying technologies and ensure that foresters can operate effectively even in low-tech or resource-limited situations. The lecture covers definitions, survey stages, types of surveys, measurement methods, errors, and the basics of sampling, providing a comprehensive overview of traditional forest measurement techniques.
+  </p>
+
+  <h3>Definition and Purpose of Surveying</h3>
+  <div class="definition-box"><strong>Survey:</strong> The act of making measurement of the relative position of natural and manmade features on earth’s surface and the presentation of this information either graphically or numerically.</div>
+  <ul>
+    <li>Measures the relative positions of features such as hills, rivers, trees (natural), and houses, fields, pastures (manmade).</li>
+    <li>Relative position: Location of each feature with respect to a chosen reference (control) point.</li>
+    <li>Measurements include distances and angles from the reference point (e.g., angle from north, distance from control point).</li>
+    <li>Presentation: Information can be presented graphically (maps, drawings) or numerically (tables, coordinates).</li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> Surveying a landscape with hills, a river, houses, fields, and pastures by measuring the location and boundary of each feature relative to a chosen reference point.</div>
+
+  <h3>Stages of a Survey</h3>
+  <ol>
+    <li>
+      <strong>Reconnaissance (General View):</strong> 
+      <ul>
+        <li>Get a general overview of the area (identify features, select reference points).</li>
+        <li>May use one or more reference points, correlated by measuring distances and angles between them.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Observations and Measurements:</strong>
+      <ul>
+        <li>Use compass for angles, tape/chain for linear distances.</li>
+        <li>Record all measurements systematically.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Presentation of Data:</strong>
+      <ul>
+        <li>Graphical (maps, drawings) or digital (computerized representations).</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>Earth’s Shape and Types of Surveying</h3>
+  <ul>
+    <li>Earth is a geoid (slightly elongated sphere).</li>
+    <li>For small areas, surface can be approximated as flat.</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th>Survey Type</th>
+        <th>Surface Assumption</th>
+        <th>Suitable Area</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Plane Surveying</td>
+        <td>Flat plane</td>
+        <td>&lt;250 km<sup>2</sup></td>
+        <td>Curvature of earth ignored</td>
+      </tr>
+      <tr>
+        <td>Geodetic Surveying</td>
+        <td>True geoid shape</td>
+        <td>&gt;250 km<sup>2</sup></td>
+        <td>Curvature of earth considered</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Classical Surveying Methods</h3>
+  <ul>
+    <li>
+      <strong>Chain and Tape Survey:</strong> 
+      <ul>
+        <li>Measures only linear distances, no angles.</li>
+        <li>Reference line established, distances to features measured perpendicularly.</li>
+        <li>Results plotted to scale on paper; areas calculated using geometry (triangle, trapezium formulas).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Compass Survey:</strong>
+      <ul>
+        <li>Measures both linear distances and angles (using compass).</li>
+        <li>Angles measured with respect to magnetic north.</li>
+        <li>Data presented as coordinates (angle, distance) from a reference point.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Plane Table Survey:</strong>
+      <ul>
+        <li>Uses two reference points; only angular measurements needed (from each reference to features).</li>
+        <li>Triangulation technique; minimal linear measurements.</li>
+        <li>Plotting done directly on a plane table at the site.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Theodolite Survey:</strong>
+      <ul>
+        <li>Measures both horizontal and vertical angles.</li>
+        <li>Useful for non-flat areas (e.g., buildings, hills).</li>
+        <li>Instrument: Theodolite.</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> Modern alternatives include GPS, total station, drone surveys, LiDAR, and radar, but classical methods remain foundational.</div>
+
+  <h3>Types of Measurement</h3>
+  <ul>
+    <li>
+      <strong>Direct Measurement:</strong> 
+      <ul>
+        <li>Measured directly using an instrument (e.g., tape for distance).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Indirect Measurement:</strong>
+      <ul>
+        <li>Uses observable proportions or ratios (e.g., using shadow length and proportionality to estimate height).</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> Estimating the height of a wall by comparing its shadow to that of a stick of known height.</div>
+
+  <h3>Measurement Errors</h3>
+  <div class="definition-box"><strong>Error:</strong> The difference between a measured value and the true value (e<sub>i</sub> = measured value - true value).</div>
+  <ul>
+    <li>No measurement is exact; all have some error.</li>
+    <li>The true value (μ) is never known exactly.</li>
+    <li>Errors can be minimized or canceled by careful measurement.</li>
+  </ul>
+  <h4>Sources of Error</h4>
+  <ul>
+    <li>
+      <strong>Natural Errors:</strong>
+      <ul>
+        <li>Variability in natural conditions (e.g., thermal expansion of measuring tape).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Instrumental Errors:</strong>
+      <ul>
+        <li>Imperfections in the instrument (e.g., faulty calibration).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Personal Errors:</strong>
+      <ul>
+        <li>User mistakes (e.g., misalignment of tape, incorrect reading).</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> Measuring a distance with a steel ruler that expands in the sun, leading to an error in total measured length.</div>
+
+  <h3>Precision, Accuracy, and Bias</h3>
+  <div class="definition-box"><strong>Precision:</strong> The closeness of measured values to each other.</div>
+  <div class="definition-box"><strong>Accuracy:</strong> The closeness of measured values to the correct (true) value.</div>
+  <div class="definition-box"><strong>Bias:</strong> The difference between the mean of measured values and the reference (true) value.</div>
+  <ul>
+    <li>Precision: Small spread among repeated measurements.</li>
+    <li>Accuracy: Mean of measurements is close to the true value.</li>
+    <li>Bias can be removed by calibration.</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th>Case</th>
+        <th>Precision</th>
+        <th>Accuracy</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>D</td>
+        <td>High</td>
+        <td>High</td>
+        <td>Shots close together and at bull’s eye</td>
+      </tr>
+      <tr>
+        <td>C</td>
+        <td>High</td>
+        <td>Low</td>
+        <td>Shots close together but away from bull’s eye</td>
+      </tr>
+      <tr>
+        <td>B</td>
+        <td>Low</td>
+        <td>High (on avg.)</td>
+        <td>Shots spread out but average at bull’s eye</td>
+      </tr>
+      <tr>
+        <td>A</td>
+        <td>Low</td>
+        <td>Low</td>
+        <td>Shots spread out and away from bull’s eye</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Sampling in Forest Surveys</h3>
+  <div class="definition-box"><strong>Census:</strong> Measuring every individual in the population.</div>
+  <div class="definition-box"><strong>Sampling:</strong> Measuring a subset (sample) of the population to estimate characteristics of the whole.</div>
+  <ul>
+    <li>Sampling is used to economize time and resources while maintaining representativeness.</li>
+    <li>Objective: Secure a sample that represents the population and reproduces important characteristics as closely as possible.</li>
+    <li>
+      <strong>Key Terms:</strong>
+      <ul>
+        <li><strong>Population:</strong> Aggregate of units from which a sample is chosen (e.g., all trees in 100 km<sup>2</sup>).</li>
+        <li><strong>Sampling Unit:</strong> Well-defined element/group (e.g., plot, strip, compartment) on which observations are made.</li>
+        <li><strong>Frame:</strong> List of all sampling units.</li>
+        <li><strong>Sample:</strong> Selected units from the frame.</li>
+        <li><strong>Sampling Intensity:</strong> Ratio of number of sample units to total population units.</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> Dividing 100 km<sup>2</sup> into 10 million 0.1 ha units, listing them (frame), and randomly selecting 100 units as the sample.</div>
+
+  <h4>Sampling Methods</h4>
+  <ul>
+    <li>
+      <strong>Simple Random Sampling:</strong>
+      <ul>
+        <li>Each combination of sampling units has equal chance of selection (e.g., lottery, random numbers).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Systematic Sampling:</strong>
+      <ul>
+        <li>Select every k<sup>th</sup> unit after a random start (e.g., every 1000<sup>th</sup> unit).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Stratified Sampling:</strong>
+      <ul>
+        <li>Divide heterogeneous population into homogeneous strata, sample each stratum separately for higher precision.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Multistage Sampling:</strong>
+      <ul>
+        <li>Select large units first, then sample sub-units within them (subsampling).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Probability Proportional to Size (PPS) Sampling:</strong>
+      <ul>
+        <li>Probability of selection proportional to unit size; useful when variable of interest is related to size (e.g., biomass).</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> Sampling units can be of various shapes (circular, rectangular, strips, topographical units).</div>
+</section>
+
+<section>
+  <h2>Lecture 14: Photogrammetry</h2>
+  <p>
+    This lecture explores photogrammetry, a modern remote sensing technique that uses photographs to obtain spatial measurements and create reliable maps and models. Photogrammetry is vital in forestry for mapping, monitoring, and interpreting landscapes without physical contact, enabling efficient and repeated surveys. The lecture covers the principles of photogrammetry, its applications (interpretive and metric), image processing, types of platforms, resolutions, camera settings, and the orientation of images, providing a comprehensive understanding of how photographic data is used in forest management.
+  </p>
+
+  <h3>Definition and Principle</h3>
+  <div class="definition-box"><strong>Photogrammetry:</strong> The science and technology of obtaining spatial measurements and other geometrically reliable derived products from photographs.</div>
+  <ul>
+    <li>Obtains spatial measurements (2D and 3D) from photographs.</li>
+    <li>Remote sensing technique—no physical contact with object.</li>
+    <li>Principle: Triangulation—using multiple images from different positions to determine the 3D coordinates of points.</li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> Determining the location and height of trees by analyzing overlapping photos taken from different positions.</div>
+
+  <h3>Applications of Photogrammetry</h3>
+  <ul>
+    <li>
+      <strong>Interpretive:</strong>
+      <ul>
+        <li>Interpret surface features (e.g., identifying hills, plains, plantations, constructions, excavations).</li>
+        <li>Monitor changes (e.g., illicit construction, deforestation, encroachment).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Metric:</strong>
+      <ul>
+        <li>Measure distances, areas, and densities (e.g., pit distances in plantations, survival percentage).</li>
+        <li>Calculate survival percentage: <br>
+          <strong>Survival % = (Number of living plants / Number of plants planted) × 100</strong>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> Using drone images to count pits and measure their area, assess plantation density, and evaluate pit size for seedling establishment.</div>
+
+  <h3>Image Processing in Photogrammetry</h3>
+  <ul>
+    <li>Images can be processed (e.g., increased contrast, binary conversion) for automated feature extraction (e.g., pit counting, area measurement).</li>
+    <li>Processed images can be used to analyze pit size, which affects seedling establishment and water/nutrient availability.</li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> Larger pits improve seedling establishment by allowing more water and air infiltration and providing a larger volume of pulverized soil.</div>
+
+  <h3>Platforms for Photogrammetry</h3>
+  <ul>
+    <li>
+      <strong>Ground-borne:</strong> Camera operated from the ground (horizontal or angled towards canopy).</li>
+    </li>
+    <li>
+      <strong>Air-borne:</strong> Camera mounted on aircraft or drone (vertical or angled).</li>
+    </li>
+    <li>
+      <strong>Space-borne:</strong> Satellite-based, vertical orientation.</li>
+    </li>
+  </ul>
+
+  <h3>Image Resolution Types</h3>
+  <ul>
+    <li>
+      <strong>Spatial Resolution:</strong> Ground size represented by each pixel; higher spatial resolution means more detail.
+    </li>
+    <li>
+      <strong>Temporal Resolution:</strong> Frequency of image capture (e.g., satellite flyover interval); higher temporal resolution allows for more frequent monitoring.
+    </li>
+    <li>
+      <strong>Spectral Resolution:</strong> Number of frequency bands recorded (e.g., black & white = 1 band; color = 3 bands; multispectral/hyperspectral = many bands).
+      <ul>
+        <li>NDVI (Normalized Difference Vegetation Index): <br>
+          <strong>NDVI = (Near Infrared - Red) / (Near Infrared + Red)</strong>
+        </li>
+      </ul>
+    </li>
+    <li>
+      <strong>Radiometric Resolution:</strong> Number of intensity levels a sensor can distinguish (e.g., black/white, shades of gray, 8/16/32-bit images).
+    </li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> Higher spatial resolution allows for clear identification of tree outlines; higher spectral resolution enables calculation of NDVI for vegetation health.</div>
+
+  <h3>Camera Settings and Image Quality</h3>
+  <ul>
+    <li>
+      <strong>Shutter Speed:</strong> Duration shutter is open; affects light exposure.
+    </li>
+    <li>
+      <strong>Aperture:</strong> Size of lens opening; controls light entering camera.
+    </li>
+    <li>
+      <strong>ISO:</strong> Sensitivity of film/sensor to light.
+    </li>
+    <li>
+      <strong>Lens/Focal Length:</strong> Determines field of view (wide or narrow).
+    </li>
+    <li>
+      <strong>Focus:</strong> Can be set for far-range (infinity) or close-range; affects which objects appear sharp.
+    </li>
+    <li>
+      <strong>Depth of Field:</strong> Range of distances within which objects appear in focus; greater depth of field preferred in photogrammetry.
+    </li>
+    <li>
+      <strong>Exposure:</strong> Combination of shutter speed, aperture, and ISO; optimal exposure is about 18% gray (mid-tone).
+    </li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> Overexposed images appear white; underexposed images appear black—both are unusable.</div>
+
+  <h3>Image Orientation</h3>
+  <ul>
+    <li>
+      <strong>Vertical (Near Vertical):</strong> Camera axis nearly perpendicular to ground; uniform scale, easier measurements, less distortion, less masking.
+    </li>
+    <li>
+      <strong>Oblique:</strong> Camera intentionally tilted; covers more area, more distortion, more masking, easier elevation measurement, less expensive.
+      <ul>
+        <li>
+          <strong>Low Oblique:</strong> Horizon not visible.
+        </li>
+        <li>
+          <strong>High Oblique:</strong> Horizon visible.
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th>Orientation</th>
+        <th>Scale</th>
+        <th>Distortion</th>
+        <th>Masking</th>
+        <th>Area Covered</th>
+        <th>Elevation Measurement</th>
+        <th>Cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Vertical</td>
+        <td>Uniform</td>
+        <td>Less</td>
+        <td>Less</td>
+        <td>Less</td>
+        <td>Difficult</td>
+        <td>More expensive</td>
+      </tr>
+      <tr>
+        <td>Oblique</td>
+        <td>Varies</td>
+        <td>More</td>
+        <td>More</td>
+        <td>More</td>
+        <td>Easier</td>
+        <td>Less expensive</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Photogrammetric Flight and Image Corrections</h3>
+  <ul>
+    <li>Photographs are taken with sufficient overlap for stereo viewing and mosaicking.</li>
+    <li>Corrections needed for altitude variation (scale changes), camera tilt, lens/atmospheric distortions, and parallax shift.</li>
+    <li>Parallax shift: Used to discern altitude differences (nearby objects shift more than distant ones).</li>
+  </ul>
+
+  <h3>Specialized Cameras</h3>
+  <ul>
+    <li>
+      <strong>Metric Cameras:</strong> Designed for precise measurements; stable, low distortion, constant focal length, defined coordinate system (fiducial marks).
+    </li>
+    <li>
+      <strong>Stereometric Cameras:</strong> Pair of metric cameras mounted at a fixed distance for stereo pairs and 3D viewing.
+    </li>
+  </ul>
+
+  <h3>Applications of Aerial Photography</h3>
+  <ul>
+    <li>Large scale plans, cadastral maps (property boundaries), land use maps, topography maps (contours), hydrographic maps (water flow), exploration/reiki maps.</li>
+    <li>Digital Elevation Models (DEM): 3D representation of surface elevation.</li>
+    <li>Hydrographical maps: Stream and water body mapping.</li>
+    <li>Thematic GIS data: Land cover, water indices, change detection.</li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> Using 30 years of satellite data and water indices to map permanent, seasonal, and variable water boundaries in Bhopal's Upper Lake for biodiversity protection.</div>
+</section>
+
+<section>
+  <h2>Lecture 15: LiDAR</h2>
+  <p>
+    This lecture covers LiDAR (Light Detection and Ranging), a cutting-edge active remote sensing technology revolutionizing forest surveying. LiDAR enables rapid, highly accurate, three-dimensional mapping of forest structure, terrain, and biomass. By understanding its principles, components, data collection modes, and applications, students will appreciate how LiDAR supports efficient forest inventory, carbon stock estimation, and management planning. The lecture also discusses the differences between active and passive remote sensing, LiDAR scanning mechanisms, and the use of both airborne and ground-based LiDAR in forestry.
+  </p>
+
+  <h3>Definition and Principle</h3>
+  <div class="definition-box"><strong>LiDAR:</strong> Light Detection and Ranging; an active remote sensing technique using laser pulses to measure distances and create 3D representations.</div>
+  <ul>
+    <li>Active remote sensing requires energy input (e.g., laser illumination), unlike passive remote sensing (e.g., sunlight, ambient energy).</li>
+    <li>Also known as ALS (Airborne Laser Scanning).</li>
+    <li>Developed in the 1960s by Hughes Aircraft Incorporated.</li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> LiDAR is not the same as RADAR; LiDAR uses light (laser), RADAR uses radio waves.</div>
+
+  <h3>How LiDAR Works</h3>
+  <ul>
+    <li>Laser pulse emitted from airborne platform (aircraft, drone); pulse reflects off surface and returns to sensor.</li>
+    <li>Key data needed:
+      <ul>
+        <li>Position of aircraft (using GPS and IMU).</li>
+        <li>Distance to object (calculated from travel time of laser pulse).</li>
+        <li>Angle of emission (from IMU and equipment orientation).</li>
+      </ul>
+    </li>
+    <li>Distance calculation: <br>
+      <strong>H = (c × t) / 2</strong> <br>
+      Where H = height/distance, c = speed of light (299,792,458 m/s), t = round-trip time of pulse.
+    </li>
+    <li>Combining position, angle, and distance yields precise 3D coordinates of ground points.</li>
+  </ul>
+
+  <h3>Aircraft Positioning: GPS and IMU</h3>
+  <ul>
+    <li>
+      <strong>GPS (Global Positioning System):</strong> Uses signals from multiple satellites to triangulate position in 3D space.
+      <ul>
+        <li>Differential GPS (DGPS): Uses a ground control point to correct errors, providing high-precision relative positioning.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>IMU (Inertial Measurement Unit):</strong> Measures orientation, acceleration, and tilt of the aircraft.
+    </li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> DGPS calculates the relative position of the aircraft by subtracting errors common to both the airborne and ground receivers.</div>
+
+  <h3>LiDAR Components</h3>
+  <ul>
+    <li>Laser (choice of wavelength depends on application and medium transparency).</li>
+    <li>Scanner and optics (directs laser pulses across ground).</li>
+    <li>Photodetector and receiver electronics (detects and processes returned pulses).</li>
+    <li>Positional and navigational systems (GPS, IMU).</li>
+  </ul>
+
+  <h3>LiDAR Data Collection Modes</h3>
+  <ul>
+    <li>
+      <strong>First Pulse (FP) Mode:</strong> Records the first returned pulse (e.g., top of canopy).
+    </li>
+    <li>
+      <strong>Last Pulse (LP) Mode:</strong> Records the last returned pulse (e.g., ground surface).
+    </li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> First pulse reflects from tree canopy, last pulse penetrates to ground—used to create different surface models.</div>
+
+  <h3>LiDAR Surface Models</h3>
+  <ul>
+    <li>
+      <strong>DEM (Digital Elevation Model):</strong> Represents the elevation of the tallest surfaces (usually canopy tops).
+    </li>
+    <li>
+      <strong>DTM (Digital Terrain Model):</strong> Represents the elevation of the ground surface.
+    </li>
+    <li>
+      <strong>DCHM (Digital Canopy Height Model):</strong> DCHM = DEM - DTM; represents canopy height at each point.
+    </li>
+  </ul>
+  <div class="definition-box"><strong>DEM:</strong> Digital Elevation Model—elevation of highest surfaces.</div>
+  <div class="definition-box"><strong>DTM:</strong> Digital Terrain Model—elevation of ground.</div>
+  <div class="definition-box"><strong>DCHM:</strong> Digital Canopy Height Model—canopy height, calculated as DEM minus DTM.</div>
+
+  <h3>LiDAR Scanning Mechanisms</h3>
+  <ul>
+    <li>
+      <strong>Oscillating Mirror:</strong> Produces a sawtooth/Z-shaped ground pattern.
+    </li>
+    <li>
+      <strong>Rotating Polygon:</strong> Produces parallel scan lines.
+    </li>
+    <li>
+      <strong>Nutating Mirror (Palmer Scan):</strong> Produces an elliptical scan pattern.
+    </li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> Oscillating mirror creates a zigzag scan across the ground as the aircraft moves forward.</div>
+
+  <h3>LiDAR Measurement Families</h3>
+  <ul>
+    <li>
+      <strong>Waveform Measurement:</strong> Records the full return energy over time, capturing detailed vertical structure.
+    </li>
+    <li>
+      <strong>Discrete Measurement:</strong> Records individual return points, producing a point cloud.
+    </li>
+  </ul>
+
+  <h3>LiDAR Wavelengths and Applications</h3>
+  <ul>
+    <li>
+      <strong>Topographic LiDAR:</strong> Uses near infrared laser for land mapping.
+    </li>
+    <li>
+      <strong>Bathymetric LiDAR:</strong> Uses green laser for water penetration (mapping seafloor, riverbeds).
+    </li>
+  </ul>
+  <div class="note-box"><strong>Note:</strong> Wavelength must be chosen so the medium is transparent and the surface reflects the laser back to the sensor.</div>
+
+  <h3>Applications of LiDAR in Forestry</h3>
+  <ul>
+    <li>
+      <strong>Canopy and Terrain Mapping:</strong> Rapid, accurate measurement of canopy height, structure, and ground elevation.
+    </li>
+    <li>
+      <strong>Canopy Structure and Section Analysis:</strong> 3D models allow digital sectioning and analysis of tree form.
+    </li>
+    <li>
+      <strong>Leaf Area Density Estimation:</strong> Quantifies leaf area, which is important for photosynthesis and energy balance studies.
+    </li>
+    <li>
+      <strong>Carbon Stock Measurement:</strong> DCHM and canopy structure data used to estimate forest biomass and carbon sequestration.
+    </li>
+    <li>
+      <strong>Management Cycle (PDCA):</strong> LiDAR enables the "Check" stage by providing fast, repeatable measurements of carbon stocks and forest structure.
+      <ul>
+        <li>PDCA: Plan, Do, Check, Act cycle for management interventions.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Ground-based (Horizontal) LiDAR:</strong> Provides detailed 3D mapping from ground perspective—better for precise tree location, girth, and biomass estimation.
+    </li>
+    <li>
+      <strong>Growth and Structure Monitoring:</strong> LiDAR point clouds reveal stand age, density, and spatial distribution (e.g., young uniform stands vs. mature mixed stands).</li>
+  </ul>
+  <div class="example-box"><strong>Example:</strong> Using airborne LiDAR to generate DCHM for rapid assessment of forest carbon stocks; using ground-based LiDAR for detailed inventory of tree positions and sizes.</div>
+</section>
+
+<section class="key-points">
+  <h2>Key Points to Remember for Exam</h2>
+  <ul>
+    <li>A survey measures the relative positions of natural and manmade features on Earth’s surface.</li>
+    <li>Plane surveying is suitable for areas less than 250 km<sup>2</sup>; geodetic surveying is used for larger areas.</li>
+    <li>Chain and tape survey measures only linear distances; compass survey adds angular measurements.</li>
+    <li>Plane table survey uses triangulation from two reference points; theodolite survey measures both horizontal and vertical angles.</li>
+    <li>Direct measurements use instruments directly (e.g., tape); indirect measurements use proportions (e.g., shadow length).</li>
+    <li>Three sources of error: natural (e.g., thermal expansion), instrumental (e.g., faulty calibration), and personal (user mistakes).</li>
+    <li>Precision: closeness of repeated measurements; accuracy: closeness to true value; bias: difference between mean measured value and true value.</li>
+    <li>Census involves measuring every unit; sampling measures a subset to estimate population characteristics.</li>
+    <li>Sampling intensity = (number of sample units) / (number of population units).</li>
+    <li>Simple random, systematic, stratified, multistage, and PPS are key sampling methods.</li>
+    <li>Photogrammetry uses photographs to obtain spatial measurements and is based on triangulation.</li>
+    <li>Applications of photogrammetry: interpretive (feature identification, change detection) and metric (distance, area measurement).</li>
+    <li>Four types of image resolution: spatial, temporal, spectral, and radiometric.</li>
+    <li>NDVI = (NIR - Red) / (NIR + Red); requires at least two bands (NIR and Red).</li>
+    <li>Vertical images have uniform scale and less distortion; oblique images cover more area but have more distortion and masking.</li>
+    <li>LiDAR is an active remote sensing method using laser pulses to measure distances and create 3D models.</li>
+    <li>LiDAR distance calculation: H = (c × t) / 2, where c = speed of light, t = round-trip time.</li>
+    <li>DEM represents canopy tops; DTM represents ground; DCHM = DEM - DTM (canopy height).</li>
+    <li>LiDAR data collection modes: first pulse (FP) for canopy, last pulse (LP) for ground.</li>
+    <li>LiDAR scanning mechanisms: oscillating mirror (zigzag), rotating polygon (parallel lines), nutating mirror (elliptical).</li>
+    <li>Topographic LiDAR uses near-infrared; bathymetric LiDAR uses green laser (for water bodies).</li>
+    <li>LiDAR supports rapid, repeated, and precise forest inventory, carbon stock estimation, and structural analysis.</li>
+    <li>Ground-based LiDAR provides detailed 3D mapping of tree positions and sizes, improving biomass estimation.</li>
+    <li>PDCA (Plan, Do, Check, Act) cycle in management relies on accurate measurement—LiDAR is essential for the "Check" stage.</li>
+  </ul>
+</section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 12 Quiz — Forest Management</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; background: #f7f8fa; color: #1a1a1a; }
+
+    .top-bar {
+      background: #fff; border-bottom: 1px solid #e5e7eb; padding: 14px 24px;
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .top-bar-left h1 { font-size: 17px; font-weight: 700; color: #111; }
+    .top-bar-left p  { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+    .stats { display: flex; gap: 24px; }
+    .stat { text-align: center; }
+    .stat-num   { font-size: 20px; font-weight: 800; color: #166534; }
+    .stat-label { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; }
+    .show-btn {
+      background: #166534; color: #fff; border: none;
+      padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: background 0.2s;
+      font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+    .show-btn:hover  { background: #14532d; }
+    .show-btn.active { background: #b91c1c; }
+
+    .page { max-width: 820px; margin: 0 auto; padding: 28px 20px 100px; }
+
+    .section-label { margin-bottom: 14px; }
+    .badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 20px; }
+    .badge-assignment { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .badge-generated  { background: #f3e8ff; color: #7c3aed; border: 1px solid #c4b5fd; }
+    .badge-note { font-size: 12px; color: #9ca3af; margin-top: 5px; }
+    .empty-note {
+      background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px;
+      padding: 16px 20px; font-size: 14px; color: #9a3412; margin-bottom: 24px;
+    }
+
+    .q-card {
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 22px 24px; margin-bottom: 12px; transition: box-shadow 0.2s;
+    }
+    .q-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .q-num {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: #d1d5db; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .review-tag {
+      font-size: 10px; font-weight: 600; color: #b45309;
+      background: #fef3c7; padding: 2px 8px; border-radius: 10px;
+      text-transform: none; letter-spacing: 0;
+    }
+    .q-text { font-size: 16px; font-weight: 600; color: #111; line-height: 1.5; margin-bottom: 16px; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .option {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; border: 1.5px solid #e5e7eb;
+      border-radius: 8px; transition: all 0.15s;
+    }
+    .opt-letter {
+      width: 30px; height: 30px; background: #f3f4f6; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #6b7280; flex-shrink: 0;
+    }
+    .opt-text { font-size: 15px; color: #374151; line-height: 1.4; }
+    .option.correct { background: #f0fdf4; border-color: #22c55e; }
+    .option.correct .opt-letter { background: #16a34a; color: #fff; }
+    .option.correct .opt-text { color: #14532d; font-weight: 600; }
+    .answer-box {
+      display: none; margin-top: 12px; padding: 10px 16px;
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 8px; font-size: 14px; color: #166534;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <h1>Week 12 &mdash; Practice Quiz</h1>
+      <p>Forests and Their Management &nbsp;·&nbsp; NPTEL &nbsp;·&nbsp; Revision and Summary</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">10</div><div class="stat-label">Assignment</div></div>
+      <div class="stat"><div class="stat-num">12</div><div class="stat-label">Practice</div></div>
+      <div class="stat"><div class="stat-num">22</div><div class="stat-label">Total</div></div>
+    </div>
+    <button class="show-btn" id="toggleBtn" onclick="toggleAnswers()">Show Answers</button>
+  </div>
+
+  <div class="page">
+    
+      <div class="section-label">
+        <span class="badge badge-assignment">📋 Original Assignment Questions</span>
+        <p class="badge-note">From the official NPTEL weekly assignment</p>
+      </div>
+        <div class="q-card">
+          <div class="q-num">Question 1 </div>
+          <div class="q-text">The climax near Tindni village is being controlled by disturbance by cattle. This is an example of</div>
+          <div class="options">
+            <div class="option" id="a_1_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">climatic climax</span>
+            </div>
+            <div class="option" id="a_1_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">edaphic climax</span>
+            </div>
+            <div class="option" id="a_1_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">disclimax</span>
+            </div>
+            <div class="option" id="a_1_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">catastrophic climax</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_1">
+            Correct Answer: <strong>C. disclimax</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 2 </div>
+          <div class="q-text">“Science of relationships between organisms and their environments” is the definition of:</div>
+          <div class="options">
+            <div class="option" id="a_2_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">conservation</span>
+            </div>
+            <div class="option" id="a_2_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">preservation</span>
+            </div>
+            <div class="option" id="a_2_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">environmentalism</span>
+            </div>
+            <div class="option" id="a_2_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">ecology</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_2">
+            Correct Answer: <strong>D. ecology</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 3 </div>
+          <div class="q-text">“allowing some places and some creatures to exist without significant human interference” is a definition of</div>
+          <div class="options">
+            <div class="option" id="a_3_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">conservation</span>
+            </div>
+            <div class="option" id="a_3_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">preservation</span>
+            </div>
+            <div class="option" id="a_3_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">environmentalism</span>
+            </div>
+            <div class="option" id="a_3_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">all of these</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_3">
+            Correct Answer: <strong>B. preservation</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 4 </div>
+          <div class="q-text">For absolute form factor, the reference for the base of the cylinder is</div>
+          <div class="options">
+            <div class="option" id="a_4_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">base of the tree</span>
+            </div>
+            <div class="option" id="a_4_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">breast height</span>
+            </div>
+            <div class="option" id="a_4_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">10% of tree height</span>
+            </div>
+            <div class="option" id="a_4_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">20% of tree height</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_4">
+            Correct Answer: <strong>A. base of the tree</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 5 </div>
+          <div class="q-text">Which of these has the highest organic matter content?</div>
+          <div class="options">
+            <div class="option" id="a_5_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">peaty soil</span>
+            </div>
+            <div class="option" id="a_5_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">alluvial soil</span>
+            </div>
+            <div class="option" id="a_5_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">saline soil</span>
+            </div>
+            <div class="option" id="a_5_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">red and yellow soil</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_5">
+            Correct Answer: <strong>A. peaty soil</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 6 </div>
+          <div class="q-text">For a tree with dbh = 45.6 cm, height = 27 m and total stem volume of 1.78 cum, the artificial form factor for the tree is:</div>
+          <div class="options">
+            <div class="option" id="a_6_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">0.1</span>
+            </div>
+            <div class="option" id="a_6_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">0.2</span>
+            </div>
+            <div class="option" id="a_6_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">0.3</span>
+            </div>
+            <div class="option" id="a_6_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">0.4</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_6">
+            Correct Answer: <strong>C. 0.3</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 7 </div>
+          <div class="q-text">“Plant community, predominantly comprised of trees and other woody vegetation, usually with a closed canopy" is</div>
+          <div class="options">
+            <div class="option" id="a_7_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">silvicultural definition of forests</span>
+            </div>
+            <div class="option" id="a_7_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">FAO definition of forests</span>
+            </div>
+            <div class="option" id="a_7_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">legal definition of forests</span>
+            </div>
+            <div class="option" id="a_7_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">ecological definition of forests</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_7">
+            Correct Answer: <strong>D. ecological definition of forests</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 8 </div>
+          <div class="q-text">The term laterite soil is derived from Latin later which means</div>
+          <div class="options">
+            <div class="option" id="a_8_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">red</span>
+            </div>
+            <div class="option" id="a_8_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">brick</span>
+            </div>
+            <div class="option" id="a_8_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">fertile</span>
+            </div>
+            <div class="option" id="a_8_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">infertile</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_8">
+            Correct Answer: <strong>B. brick</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 9 </div>
+          <div class="q-text">Choose the correct statement:</div>
+          <div class="options">
+            <div class="option" id="a_9_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">For a non-circular cross-section, girth tape over-estimates the sectional area.</span>
+            </div>
+            <div class="option" id="a_9_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">For a non-circular cross-section, girth tape under-estimates the sectional area.</span>
+            </div>
+            <div class="option" id="a_9_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">For a non-circular cross-section, girth tape correctly estimates the sectional area.</span>
+            </div>
+            <div class="option" id="a_9_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">None of these is a correct statement.</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_9">
+            Correct Answer: <strong>A. For a non-circular cross-section, girth tape over-estimates the sectional area.</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 10 </div>
+          <div class="q-text">Vertical arrangement of soil horizons is called</div>
+          <div class="options">
+            <div class="option" id="a_10_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">soil texture</span>
+            </div>
+            <div class="option" id="a_10_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">soil structure</span>
+            </div>
+            <div class="option" id="a_10_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">soil profile</span>
+            </div>
+            <div class="option" id="a_10_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">soil science</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_10">
+            Correct Answer: <strong>C. soil profile</strong>
+          </div>
+        </div>
+      <div class="section-label" style="margin-top:48px;">
+        <span class="badge badge-generated">🤖 AI Practice Questions</span>
+        <p class="badge-note">Generated from lecture content — covers topics not in the assignment</p>
+      </div>
+        <div class="q-card">
+          <div class="q-num">Question 1 </div>
+          <div class="q-text">Which of the following is NOT a major forest type found in India, as discussed in the course?</div>
+          <div class="options">
+            <div class="option" id="g_1_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Tropical moist forest</span>
+            </div>
+            <div class="option" id="g_1_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Boreal forest</span>
+            </div>
+            <div class="option" id="g_1_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Montane temperate forest</span>
+            </div>
+            <div class="option" id="g_1_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Alpine forest</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_1">
+            Correct Answer: <strong>B. Boreal forest</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 2 </div>
+          <div class="q-text">According to the ecological definition, which characteristic is essential for a plant community to be considered a forest?</div>
+          <div class="options">
+            <div class="option" id="g_2_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Presence of only evergreen trees</span>
+            </div>
+            <div class="option" id="g_2_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Closed canopy of woody vegetation</span>
+            </div>
+            <div class="option" id="g_2_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Legal notification as a forest</span>
+            </div>
+            <div class="option" id="g_2_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Exclusive presence of conifers</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_2">
+            Correct Answer: <strong>B. Closed canopy of woody vegetation</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 3 </div>
+          <div class="q-text">Which forest type is characterized by xerophytic vegetation and a broken, low canopy?</div>
+          <div class="options">
+            <div class="option" id="g_3_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Wet evergreen forest</span>
+            </div>
+            <div class="option" id="g_3_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Thorn forest</span>
+            </div>
+            <div class="option" id="g_3_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Montane moist forest</span>
+            </div>
+            <div class="option" id="g_3_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Littoral and swamp forest</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_3">
+            Correct Answer: <strong>B. Thorn forest</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 4 </div>
+          <div class="q-text">The Supreme Court's decision in the Godavarman case emphasized that the term 'forest' should be understood according to its:</div>
+          <div class="options">
+            <div class="option" id="g_4_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Legal definition only</span>
+            </div>
+            <div class="option" id="g_4_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Dictionary meaning</span>
+            </div>
+            <div class="option" id="g_4_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Silvicultural definition</span>
+            </div>
+            <div class="option" id="g_4_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">FAO definition</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_4">
+            Correct Answer: <strong>B. Dictionary meaning</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 5 </div>
+          <div class="q-text">Which of the following is a common species found in India’s moist deciduous forests?</div>
+          <div class="options">
+            <div class="option" id="g_5_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Cactus</span>
+            </div>
+            <div class="option" id="g_5_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Teak</span>
+            </div>
+            <div class="option" id="g_5_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Pine</span>
+            </div>
+            <div class="option" id="g_5_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Olive</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_5">
+            Correct Answer: <strong>B. Teak</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 6 </div>
+          <div class="q-text">Which forest type is predominantly found in the Western Ghats and Andaman Islands and is characterized by tall, dense, evergreen trees?</div>
+          <div class="options">
+            <div class="option" id="g_6_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Wet evergreen forest</span>
+            </div>
+            <div class="option" id="g_6_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Dry deciduous forest</span>
+            </div>
+            <div class="option" id="g_6_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Alpine moist forest</span>
+            </div>
+            <div class="option" id="g_6_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Thorn forest</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_6">
+            Correct Answer: <strong>A. Wet evergreen forest</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 7 </div>
+          <div class="q-text">In which region of India are sub-alpine forests primarily found?</div>
+          <div class="options">
+            <div class="option" id="g_7_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Western Ghats</span>
+            </div>
+            <div class="option" id="g_7_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Himalayas</span>
+            </div>
+            <div class="option" id="g_7_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Rajasthan</span>
+            </div>
+            <div class="option" id="g_7_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Andaman Islands</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_7">
+            Correct Answer: <strong>B. Himalayas</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 8 </div>
+          <div class="q-text">Which of the following is NOT typically a characteristic of dry evergreen forests?</div>
+          <div class="options">
+            <div class="option" id="g_8_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Hard-leaf evergreen trees</span>
+            </div>
+            <div class="option" id="g_8_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Dense canopy over 25 meters</span>
+            </div>
+            <div class="option" id="g_8_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Presence of some deciduous emergents</span>
+            </div>
+            <div class="option" id="g_8_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Found in Andhra Pradesh and Karnataka coast</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_8">
+            Correct Answer: <strong>B. Dense canopy over 25 meters</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 9 </div>
+          <div class="q-text">The FAO definition of forests includes lands that:</div>
+          <div class="options">
+            <div class="option" id="g_9_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Are only used for timber production</span>
+            </div>
+            <div class="option" id="g_9_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Bear vegetative cover or influence climate or water regime</span>
+            </div>
+            <div class="option" id="g_9_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Are legally notified as forests only</span>
+            </div>
+            <div class="option" id="g_9_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Have no wildlife shelter</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_9">
+            Correct Answer: <strong>B. Bear vegetative cover or influence climate or water regime</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 10 </div>
+          <div class="q-text">Which of the following statements about forest land is correct according to the course?</div>
+          <div class="options">
+            <div class="option" id="g_10_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Forest land includes only government-owned land</span>
+            </div>
+            <div class="option" id="g_10_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Forest land includes any area recorded as forest in government records</span>
+            </div>
+            <div class="option" id="g_10_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Forest land excludes private lands</span>
+            </div>
+            <div class="option" id="g_10_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Forest land is defined only by its tree density</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_10">
+            Correct Answer: <strong>B. Forest land includes any area recorded as forest in government records</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 11 </div>
+          <div class="q-text">Which forest type is most likely to be found in regions with annual floods, such as the Brahmaputra floodplains?</div>
+          <div class="options">
+            <div class="option" id="g_11_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Littoral and swamp forest</span>
+            </div>
+            <div class="option" id="g_11_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Montane dry forest</span>
+            </div>
+            <div class="option" id="g_11_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Thorn forest</span>
+            </div>
+            <div class="option" id="g_11_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Dry deciduous forest</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_11">
+            Correct Answer: <strong>A. Littoral and swamp forest</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 12 </div>
+          <div class="q-text">Which of the following is a key factor determining the type of forest in a particular region, as highlighted in the lectures?</div>
+          <div class="options">
+            <div class="option" id="g_12_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Altitude only</span>
+            </div>
+            <div class="option" id="g_12_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Climate</span>
+            </div>
+            <div class="option" id="g_12_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Presence of wildlife</span>
+            </div>
+            <div class="option" id="g_12_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Human population</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_12">
+            Correct Answer: <strong>B. Climate</strong>
+          </div>
+        </div>
+  </div>
+
+  <script>
+    const KEY = {"a_1": "c", "a_2": "d", "a_3": "b", "a_4": "a", "a_5": "a", "a_6": "c", "a_7": "d", "a_8": "b", "a_9": "a", "a_10": "c", "g_1": "b", "g_2": "b", "g_3": "b", "g_4": "b", "g_5": "b", "g_6": "a", "g_7": "b", "g_8": "b", "g_9": "b", "g_10": "b", "g_11": "a", "g_12": "b"};
+    let visible = false;
+    function toggleAnswers() {
+      visible = !visible;
+      const btn = document.getElementById('toggleBtn');
+      btn.textContent = visible ? 'Hide Answers' : 'Show Answers';
+      btn.className   = visible ? 'show-btn active' : 'show-btn';
+      for (const [qid, correct] of Object.entries(KEY)) {
+        const box = document.getElementById('ans_' + qid);
+        if (box) box.style.display = visible ? 'block' : 'none';
+        const opt = document.getElementById(qid + '_' + correct);
+        if (opt) opt.className = visible ? 'option correct' : 'option';
+      }
+    }
+  </script>
+</body>
+</html>

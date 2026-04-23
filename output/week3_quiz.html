@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 3 Quiz — Forest Management</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; background: #f7f8fa; color: #1a1a1a; }
+
+    .top-bar {
+      background: #fff; border-bottom: 1px solid #e5e7eb; padding: 14px 24px;
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .top-bar-left h1 { font-size: 17px; font-weight: 700; color: #111; }
+    .top-bar-left p  { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+    .stats { display: flex; gap: 24px; }
+    .stat { text-align: center; }
+    .stat-num   { font-size: 20px; font-weight: 800; color: #166534; }
+    .stat-label { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; }
+    .show-btn {
+      background: #166534; color: #fff; border: none;
+      padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: background 0.2s;
+      font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+    .show-btn:hover  { background: #14532d; }
+    .show-btn.active { background: #b91c1c; }
+
+    .page { max-width: 820px; margin: 0 auto; padding: 28px 20px 100px; }
+
+    .section-label { margin-bottom: 14px; }
+    .badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 20px; }
+    .badge-assignment { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .badge-generated  { background: #f3e8ff; color: #7c3aed; border: 1px solid #c4b5fd; }
+    .badge-note { font-size: 12px; color: #9ca3af; margin-top: 5px; }
+    .empty-note {
+      background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px;
+      padding: 16px 20px; font-size: 14px; color: #9a3412; margin-bottom: 24px;
+    }
+
+    .q-card {
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 22px 24px; margin-bottom: 12px; transition: box-shadow 0.2s;
+    }
+    .q-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .q-num {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: #d1d5db; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .review-tag {
+      font-size: 10px; font-weight: 600; color: #b45309;
+      background: #fef3c7; padding: 2px 8px; border-radius: 10px;
+      text-transform: none; letter-spacing: 0;
+    }
+    .q-text { font-size: 16px; font-weight: 600; color: #111; line-height: 1.5; margin-bottom: 16px; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .option {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; border: 1.5px solid #e5e7eb;
+      border-radius: 8px; transition: all 0.15s;
+    }
+    .opt-letter {
+      width: 30px; height: 30px; background: #f3f4f6; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #6b7280; flex-shrink: 0;
+    }
+    .opt-text { font-size: 15px; color: #374151; line-height: 1.4; }
+    .option.correct { background: #f0fdf4; border-color: #22c55e; }
+    .option.correct .opt-letter { background: #16a34a; color: #fff; }
+    .option.correct .opt-text { color: #14532d; font-weight: 600; }
+    .answer-box {
+      display: none; margin-top: 12px; padding: 10px 16px;
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 8px; font-size: 14px; color: #166534;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <h1>Week 3 &mdash; Practice Quiz</h1>
+      <p>Forests and Their Management &nbsp;·&nbsp; NPTEL &nbsp;·&nbsp; Soil and Soil Profile, Major Soil Types, Nutrient Cycles</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">10</div><div class="stat-label">Assignment</div></div>
+      <div class="stat"><div class="stat-num">12</div><div class="stat-label">Practice</div></div>
+      <div class="stat"><div class="stat-num">22</div><div class="stat-label">Total</div></div>
+    </div>
+    <button class="show-btn" id="toggleBtn" onclick="toggleAnswers()">Show Answers</button>
+  </div>
+
+  <div class="page">
+    
+      <div class="section-label">
+        <span class="badge badge-assignment">📋 Original Assignment Questions</span>
+        <p class="badge-note">From the official NPTEL weekly assignment</p>
+      </div>
+        <div class="q-card">
+          <div class="q-num">Question 1 </div>
+          <div class="q-text">Thermal stresses lead to</div>
+          <div class="options">
+            <div class="option" id="a_1_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">chemical weathering</span>
+            </div>
+            <div class="option" id="a_1_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">physical weathering</span>
+            </div>
+            <div class="option" id="a_1_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">biological weathering</span>
+            </div>
+            <div class="option" id="a_1_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">none of the above</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_1">
+            Correct Answer: <strong>B. physical weathering</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 2 </div>
+          <div class="q-text">Cryofracturing is an example of</div>
+          <div class="options">
+            <div class="option" id="a_2_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">chemical weathering</span>
+            </div>
+            <div class="option" id="a_2_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">physical weathering</span>
+            </div>
+            <div class="option" id="a_2_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">biological weathering</span>
+            </div>
+            <div class="option" id="a_2_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">none of the above</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_2">
+            Correct Answer: <strong>B. physical weathering</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 3 </div>
+          <div class="q-text">Carbonation is an example of</div>
+          <div class="options">
+            <div class="option" id="a_3_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">chemical weathering</span>
+            </div>
+            <div class="option" id="a_3_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">physical weathering</span>
+            </div>
+            <div class="option" id="a_3_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">biological weathering</span>
+            </div>
+            <div class="option" id="a_3_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">none of the above</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_3">
+            Correct Answer: <strong>A. chemical weathering</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 4 </div>
+          <div class="q-text">Khadar is a type of</div>
+          <div class="options">
+            <div class="option" id="a_4_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">black cotton soil</span>
+            </div>
+            <div class="option" id="a_4_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">alluvial soil</span>
+            </div>
+            <div class="option" id="a_4_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">saline soil</span>
+            </div>
+            <div class="option" id="a_4_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">red and yellow soil</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_4">
+            Correct Answer: <strong>B. alluvial soil</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 5 </div>
+          <div class="q-text">Self ploughing character is seen in</div>
+          <div class="options">
+            <div class="option" id="a_5_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">black cotton soil</span>
+            </div>
+            <div class="option" id="a_5_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">alluvial soil</span>
+            </div>
+            <div class="option" id="a_5_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">saline soil</span>
+            </div>
+            <div class="option" id="a_5_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">red and yellow soil</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_5">
+            Correct Answer: <strong>A. black cotton soil</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 6 </div>
+          <div class="q-text">In soil profile, C refers to</div>
+          <div class="options">
+            <div class="option" id="a_6_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">organic surface layer</span>
+            </div>
+            <div class="option" id="a_6_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">topsoil layer</span>
+            </div>
+            <div class="option" id="a_6_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">subsoil layer</span>
+            </div>
+            <div class="option" id="a_6_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">substratum layer</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_6">
+            Correct Answer: <strong>D. substratum layer</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 7 </div>
+          <div class="q-text">Soil formation is dependent upon</div>
+          <div class="options">
+            <div class="option" id="a_7_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">vegetation</span>
+            </div>
+            <div class="option" id="a_7_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">time</span>
+            </div>
+            <div class="option" id="a_7_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">climate</span>
+            </div>
+            <div class="option" id="a_7_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">all of the above</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_7">
+            Correct Answer: <strong>D. all of the above</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 8 </div>
+          <div class="q-text">Regur is a term for</div>
+          <div class="options">
+            <div class="option" id="a_8_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">black cotton soil</span>
+            </div>
+            <div class="option" id="a_8_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">alluvial soil</span>
+            </div>
+            <div class="option" id="a_8_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">saline soil</span>
+            </div>
+            <div class="option" id="a_8_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">red and yellow soil</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_8">
+            Correct Answer: <strong>A. black cotton soil</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 9 </div>
+          <div class="q-text">Mechanical action of ocean waves is an example of</div>
+          <div class="options">
+            <div class="option" id="a_9_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">chemical weathering</span>
+            </div>
+            <div class="option" id="a_9_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">physical weathering</span>
+            </div>
+            <div class="option" id="a_9_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">biological weathering</span>
+            </div>
+            <div class="option" id="a_9_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">none of the above</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_9">
+            Correct Answer: <strong>B. physical weathering</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 10 </div>
+          <div class="q-text">Bangar is a type of</div>
+          <div class="options">
+            <div class="option" id="a_10_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">black cotton soil</span>
+            </div>
+            <div class="option" id="a_10_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">alluvial soil</span>
+            </div>
+            <div class="option" id="a_10_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">saline soil</span>
+            </div>
+            <div class="option" id="a_10_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">red and yellow soil</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_10">
+            Correct Answer: <strong>B. alluvial soil</strong>
+          </div>
+        </div>
+      <div class="section-label" style="margin-top:48px;">
+        <span class="badge badge-generated">🤖 AI Practice Questions</span>
+        <p class="badge-note">Generated from lecture content — covers topics not in the assignment</p>
+      </div>
+        <div class="q-card">
+          <div class="q-num">Question 1 </div>
+          <div class="q-text">Which of the following is NOT a component of soil?</div>
+          <div class="options">
+            <div class="option" id="g_1_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Mineral particles</span>
+            </div>
+            <div class="option" id="g_1_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Plastic polymers</span>
+            </div>
+            <div class="option" id="g_1_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Water</span>
+            </div>
+            <div class="option" id="g_1_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Humus</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_1">
+            Correct Answer: <strong>B. Plastic polymers</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 2 </div>
+          <div class="q-text">The parent material in soil formation refers to</div>
+          <div class="options">
+            <div class="option" id="g_2_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Organic matter</span>
+            </div>
+            <div class="option" id="g_2_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Underlying rock</span>
+            </div>
+            <div class="option" id="g_2_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Surface vegetation</span>
+            </div>
+            <div class="option" id="g_2_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Atmospheric gases</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_2">
+            Correct Answer: <strong>B. Underlying rock</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 3 </div>
+          <div class="q-text">Which mineral is NOT commonly found as a parent material in soil?</div>
+          <div class="options">
+            <div class="option" id="g_3_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Quartz</span>
+            </div>
+            <div class="option" id="g_3_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Calcite</span>
+            </div>
+            <div class="option" id="g_3_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Feldspar</span>
+            </div>
+            <div class="option" id="g_3_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Graphite</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_3">
+            Correct Answer: <strong>D. Graphite</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 4 </div>
+          <div class="q-text">Which process involves the wearing away of rocks by long exposure to the atmosphere?</div>
+          <div class="options">
+            <div class="option" id="g_4_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Erosion</span>
+            </div>
+            <div class="option" id="g_4_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Weathering</span>
+            </div>
+            <div class="option" id="g_4_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Sedimentation</span>
+            </div>
+            <div class="option" id="g_4_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Compaction</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_4">
+            Correct Answer: <strong>B. Weathering</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 5 </div>
+          <div class="q-text">Salt crystal growth in rocks leads to</div>
+          <div class="options">
+            <div class="option" id="g_5_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Chemical weathering</span>
+            </div>
+            <div class="option" id="g_5_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Physical weathering</span>
+            </div>
+            <div class="option" id="g_5_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Biological weathering</span>
+            </div>
+            <div class="option" id="g_5_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">No weathering</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_5">
+            Correct Answer: <strong>B. Physical weathering</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 6 </div>
+          <div class="q-text">Which of the following is a result of hydration in chemical weathering?</div>
+          <div class="options">
+            <div class="option" id="g_6_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Decrease in volume</span>
+            </div>
+            <div class="option" id="g_6_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Increase in volume</span>
+            </div>
+            <div class="option" id="g_6_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">No change in volume</span>
+            </div>
+            <div class="option" id="g_6_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Loss of organic matter</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_6">
+            Correct Answer: <strong>B. Increase in volume</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 7 </div>
+          <div class="q-text">Which soil component is primarily responsible for providing texture to the soil?</div>
+          <div class="options">
+            <div class="option" id="g_7_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Mineral particles</span>
+            </div>
+            <div class="option" id="g_7_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Humus</span>
+            </div>
+            <div class="option" id="g_7_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Water</span>
+            </div>
+            <div class="option" id="g_7_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Air</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_7">
+            Correct Answer: <strong>B. Humus</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 8 </div>
+          <div class="q-text">Which of the following is NOT a mechanism of physical weathering?</div>
+          <div class="options">
+            <div class="option" id="g_8_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Thermal stresses</span>
+            </div>
+            <div class="option" id="g_8_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Carbonation</span>
+            </div>
+            <div class="option" id="g_8_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Cryofracturing</span>
+            </div>
+            <div class="option" id="g_8_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Salt crystal growth</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_8">
+            Correct Answer: <strong>B. Carbonation</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 9 </div>
+          <div class="q-text">The process of solution in chemical weathering primarily involves</div>
+          <div class="options">
+            <div class="option" id="g_9_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Mechanical breakdown of rocks</span>
+            </div>
+            <div class="option" id="g_9_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Dissolving minerals in water</span>
+            </div>
+            <div class="option" id="g_9_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Growth of plant roots</span>
+            </div>
+            <div class="option" id="g_9_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Formation of organic matter</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_9">
+            Correct Answer: <strong>B. Dissolving minerals in water</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 10 </div>
+          <div class="q-text">Which of the following statements about humus is CORRECT?</div>
+          <div class="options">
+            <div class="option" id="g_10_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">It is inorganic in nature</span>
+            </div>
+            <div class="option" id="g_10_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">It improves soil texture</span>
+            </div>
+            <div class="option" id="g_10_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">It is a type of mineral</span>
+            </div>
+            <div class="option" id="g_10_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">It forms from weathering of rocks</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_10">
+            Correct Answer: <strong>B. It improves soil texture</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 11 </div>
+          <div class="q-text">Which of the following is an example of chemical weathering?</div>
+          <div class="options">
+            <div class="option" id="g_11_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Frost action</span>
+            </div>
+            <div class="option" id="g_11_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Hydration</span>
+            </div>
+            <div class="option" id="g_11_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Mechanical action of waves</span>
+            </div>
+            <div class="option" id="g_11_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Pressure release</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_11">
+            Correct Answer: <strong>B. Hydration</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 12 </div>
+          <div class="q-text">According to the lecture, which component of soil provides most nutrients to plants?</div>
+          <div class="options">
+            <div class="option" id="g_12_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Water</span>
+            </div>
+            <div class="option" id="g_12_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Mineral particles</span>
+            </div>
+            <div class="option" id="g_12_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Air</span>
+            </div>
+            <div class="option" id="g_12_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Plastic debris</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_12">
+            Correct Answer: <strong>B. Mineral particles</strong>
+          </div>
+        </div>
+  </div>
+
+  <script>
+    const KEY = {"a_1": "b", "a_2": "b", "a_3": "a", "a_4": "b", "a_5": "a", "a_6": "d", "a_7": "d", "a_8": "a", "a_9": "b", "a_10": "b", "g_1": "b", "g_2": "b", "g_3": "d", "g_4": "b", "g_5": "b", "g_6": "b", "g_7": "b", "g_8": "b", "g_9": "b", "g_10": "b", "g_11": "b", "g_12": "b"};
+    let visible = false;
+    function toggleAnswers() {
+      visible = !visible;
+      const btn = document.getElementById('toggleBtn');
+      btn.textContent = visible ? 'Hide Answers' : 'Show Answers';
+      btn.className   = visible ? 'show-btn active' : 'show-btn';
+      for (const [qid, correct] of Object.entries(KEY)) {
+        const box = document.getElementById('ans_' + qid);
+        if (box) box.style.display = visible ? 'block' : 'none';
+        const opt = document.getElementById(qid + '_' + correct);
+        if (opt) opt.className = visible ? 'option correct' : 'option';
+      }
+    }
+  </script>
+</body>
+</html>

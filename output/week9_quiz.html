@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 9 Quiz — Forest Management</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; background: #f7f8fa; color: #1a1a1a; }
+
+    .top-bar {
+      background: #fff; border-bottom: 1px solid #e5e7eb; padding: 14px 24px;
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .top-bar-left h1 { font-size: 17px; font-weight: 700; color: #111; }
+    .top-bar-left p  { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+    .stats { display: flex; gap: 24px; }
+    .stat { text-align: center; }
+    .stat-num   { font-size: 20px; font-weight: 800; color: #166534; }
+    .stat-label { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; }
+    .show-btn {
+      background: #166534; color: #fff; border: none;
+      padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: background 0.2s;
+      font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+    .show-btn:hover  { background: #14532d; }
+    .show-btn.active { background: #b91c1c; }
+
+    .page { max-width: 820px; margin: 0 auto; padding: 28px 20px 100px; }
+
+    .section-label { margin-bottom: 14px; }
+    .badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 20px; }
+    .badge-assignment { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .badge-generated  { background: #f3e8ff; color: #7c3aed; border: 1px solid #c4b5fd; }
+    .badge-note { font-size: 12px; color: #9ca3af; margin-top: 5px; }
+    .empty-note {
+      background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px;
+      padding: 16px 20px; font-size: 14px; color: #9a3412; margin-bottom: 24px;
+    }
+
+    .q-card {
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 22px 24px; margin-bottom: 12px; transition: box-shadow 0.2s;
+    }
+    .q-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .q-num {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: #d1d5db; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .review-tag {
+      font-size: 10px; font-weight: 600; color: #b45309;
+      background: #fef3c7; padding: 2px 8px; border-radius: 10px;
+      text-transform: none; letter-spacing: 0;
+    }
+    .q-text { font-size: 16px; font-weight: 600; color: #111; line-height: 1.5; margin-bottom: 16px; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .option {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; border: 1.5px solid #e5e7eb;
+      border-radius: 8px; transition: all 0.15s;
+    }
+    .opt-letter {
+      width: 30px; height: 30px; background: #f3f4f6; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #6b7280; flex-shrink: 0;
+    }
+    .opt-text { font-size: 15px; color: #374151; line-height: 1.4; }
+    .option.correct { background: #f0fdf4; border-color: #22c55e; }
+    .option.correct .opt-letter { background: #16a34a; color: #fff; }
+    .option.correct .opt-text { color: #14532d; font-weight: 600; }
+    .answer-box {
+      display: none; margin-top: 12px; padding: 10px 16px;
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 8px; font-size: 14px; color: #166534;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <h1>Week 9 &mdash; Practice Quiz</h1>
+      <p>Forests and Their Management &nbsp;·&nbsp; NPTEL &nbsp;·&nbsp; Logging and Processing, Growing Stock, Yield and Sustained Yield</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">10</div><div class="stat-label">Assignment</div></div>
+      <div class="stat"><div class="stat-num">12</div><div class="stat-label">Practice</div></div>
+      <div class="stat"><div class="stat-num">22</div><div class="stat-label">Total</div></div>
+    </div>
+    <button class="show-btn" id="toggleBtn" onclick="toggleAnswers()">Show Answers</button>
+  </div>
+
+  <div class="page">
+    
+      <div class="section-label">
+        <span class="badge badge-assignment">📋 Original Assignment Questions</span>
+        <p class="badge-note">From the official NPTEL weekly assignment</p>
+      </div>
+        <div class="q-card">
+          <div class="q-num">Question 1 </div>
+          <div class="q-text">Careful selection of trees for harvesting based on a forest management prescription is known as</div>
+          <div class="options">
+            <div class="option" id="a_1_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">surveying</span>
+            </div>
+            <div class="option" id="a_1_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">cruising</span>
+            </div>
+            <div class="option" id="a_1_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">marking</span>
+            </div>
+            <div class="option" id="a_1_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">logging</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_1">
+            Correct Answer: <strong>C. marking</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 2 </div>
+          <div class="q-text">Moving of logs from forest to landing area is known as</div>
+          <div class="options">
+            <div class="option" id="a_2_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">marking</span>
+            </div>
+            <div class="option" id="a_2_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">bucking</span>
+            </div>
+            <div class="option" id="a_2_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">skidding</span>
+            </div>
+            <div class="option" id="a_2_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">delimbing</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_2">
+            Correct Answer: <strong>C. skidding</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 3 </div>
+          <div class="q-text">Net growth in initial volume is given by</div>
+          <div class="options">
+            <div class="option" id="a_3_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">V2-V1</span>
+            </div>
+            <div class="option" id="a_3_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">V2-V1+H-I</span>
+            </div>
+            <div class="option" id="a_3_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">V2-V1+H-I+M</span>
+            </div>
+            <div class="option" id="a_3_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">V2-V1+H-I-M</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_3">
+            Correct Answer: <strong>D. V2-V1+H-I-M</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 4 </div>
+          <div class="q-text">Surveying timberlands to locate and estimate the volumes and grades of standing timber meeting requirements</div>
+          <div class="options">
+            <div class="option" id="a_4_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">surveying</span>
+            </div>
+            <div class="option" id="a_4_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">cruising</span>
+            </div>
+            <div class="option" id="a_4_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">marking</span>
+            </div>
+            <div class="option" id="a_4_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">logging</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_4">
+            Correct Answer: <strong>B. cruising</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 5 </div>
+          <div class="q-text">Which of these gives the greatest accuracy in constructing face cuts</div>
+          <div class="options">
+            <div class="option" id="a_5_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">conventional face</span>
+            </div>
+            <div class="option" id="a_5_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">humboldt face</span>
+            </div>
+            <div class="option" id="a_5_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">open face</span>
+            </div>
+            <div class="option" id="a_5_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">all of these</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_5">
+            Correct Answer: <strong>D. all of these</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 6 </div>
+          <div class="q-text">Trees to be retained are shown in ___ marking colour</div>
+          <div class="options">
+            <div class="option" id="a_6_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">yellow</span>
+            </div>
+            <div class="option" id="a_6_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">blue</span>
+            </div>
+            <div class="option" id="a_6_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">red</span>
+            </div>
+            <div class="option" id="a_6_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">white</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_6">
+            Correct Answer: <strong>B. blue</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 7 </div>
+          <div class="q-text">Cutting of timber into logs is known as</div>
+          <div class="options">
+            <div class="option" id="a_7_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">marking</span>
+            </div>
+            <div class="option" id="a_7_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">bucking</span>
+            </div>
+            <div class="option" id="a_7_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">skidding</span>
+            </div>
+            <div class="option" id="a_7_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">delimbing</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_7">
+            Correct Answer: <strong>B. bucking</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 8 </div>
+          <div class="q-text">Research plots are shown in ___ marking colour</div>
+          <div class="options">
+            <div class="option" id="a_8_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">yellow</span>
+            </div>
+            <div class="option" id="a_8_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">blue</span>
+            </div>
+            <div class="option" id="a_8_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">red</span>
+            </div>
+            <div class="option" id="a_8_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">white</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_8">
+            Correct Answer: <strong>D. white</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 9 </div>
+          <div class="q-text">Trees on boundary are shown in ___ marking colour</div>
+          <div class="options">
+            <div class="option" id="a_9_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">yellow</span>
+            </div>
+            <div class="option" id="a_9_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">blue</span>
+            </div>
+            <div class="option" id="a_9_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">red</span>
+            </div>
+            <div class="option" id="a_9_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">white</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_9">
+            Correct Answer: <strong>C. red</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 10 </div>
+          <div class="q-text">Which of these gives the greatest saving of lumber</div>
+          <div class="options">
+            <div class="option" id="a_10_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">conventional face</span>
+            </div>
+            <div class="option" id="a_10_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">humboldt face</span>
+            </div>
+            <div class="option" id="a_10_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">open face</span>
+            </div>
+            <div class="option" id="a_10_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">all of these</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_a_10">
+            Correct Answer: <strong>B. humboldt face</strong>
+          </div>
+        </div>
+      <div class="section-label" style="margin-top:48px;">
+        <span class="badge badge-generated">🤖 AI Practice Questions</span>
+        <p class="badge-note">Generated from lecture content — covers topics not in the assignment</p>
+      </div>
+        <div class="q-card">
+          <div class="q-num">Question 1 </div>
+          <div class="q-text">Which of the following is NOT a primary objective of logging operations in forest management?</div>
+          <div class="options">
+            <div class="option" id="g_1_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Harvesting mature trees</span>
+            </div>
+            <div class="option" id="g_1_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Maximizing soil compaction</span>
+            </div>
+            <div class="option" id="g_1_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Facilitating regeneration</span>
+            </div>
+            <div class="option" id="g_1_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Removing diseased trees</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_1">
+            Correct Answer: <strong>B. Maximizing soil compaction</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 2 </div>
+          <div class="q-text">According to standard marking practices, which color is typically used to indicate trees to be felled for tending operations?</div>
+          <div class="options">
+            <div class="option" id="g_2_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Yellow or orange</span>
+            </div>
+            <div class="option" id="g_2_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Blue</span>
+            </div>
+            <div class="option" id="g_2_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Red</span>
+            </div>
+            <div class="option" id="g_2_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">White</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_2">
+            Correct Answer: <strong>A. Yellow or orange</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 3 </div>
+          <div class="q-text">Which of the following best describes the process of 'delimbing' in logging?</div>
+          <div class="options">
+            <div class="option" id="g_3_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Cutting logs into specific lengths</span>
+            </div>
+            <div class="option" id="g_3_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Removing branches from felled trees</span>
+            </div>
+            <div class="option" id="g_3_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Transporting logs to the mill</span>
+            </div>
+            <div class="option" id="g_3_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Measuring tree girth</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_3">
+            Correct Answer: <strong>B. Removing branches from felled trees</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 4 </div>
+          <div class="q-text">In forest management, what is the primary purpose of establishing a 'rotation period'?</div>
+          <div class="options">
+            <div class="option" id="g_4_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">To determine the best color for marking trees</span>
+            </div>
+            <div class="option" id="g_4_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">To decide the interval between successive harvests</span>
+            </div>
+            <div class="option" id="g_4_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">To estimate the volume of dead wood</span>
+            </div>
+            <div class="option" id="g_4_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">To classify timber grades</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_4">
+            Correct Answer: <strong>B. To decide the interval between successive harvests</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 5 </div>
+          <div class="q-text">Which of the following is NOT a factor considered in determining sustained yield?</div>
+          <div class="options">
+            <div class="option" id="g_5_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Annual increment</span>
+            </div>
+            <div class="option" id="g_5_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Market demand</span>
+            </div>
+            <div class="option" id="g_5_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Mortality rate</span>
+            </div>
+            <div class="option" id="g_5_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Harvested volume</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_5">
+            Correct Answer: <strong>B. Market demand</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 6 </div>
+          <div class="q-text">Growing stock in a forest refers to:</div>
+          <div class="options">
+            <div class="option" id="g_6_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Only the dead trees in a stand</span>
+            </div>
+            <div class="option" id="g_6_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">The total volume of all living trees above a specified diameter</span>
+            </div>
+            <div class="option" id="g_6_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">The number of seedlings planted</span>
+            </div>
+            <div class="option" id="g_6_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">The harvested timber awaiting transport</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_6">
+            Correct Answer: <strong>B. The total volume of all living trees above a specified diameter</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 7 </div>
+          <div class="q-text">Which operation involves cutting a notch at the base of a tree to control the direction of fall?</div>
+          <div class="options">
+            <div class="option" id="g_7_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Bucking</span>
+            </div>
+            <div class="option" id="g_7_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Face cutting</span>
+            </div>
+            <div class="option" id="g_7_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Delimbing</span>
+            </div>
+            <div class="option" id="g_7_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Skidding</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_7">
+            Correct Answer: <strong>B. Face cutting</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 8 </div>
+          <div class="q-text">According to sustainable forest management, which of the following should be minimized during logging?</div>
+          <div class="options">
+            <div class="option" id="g_8_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Soil erosion</span>
+            </div>
+            <div class="option" id="g_8_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Timber extraction</span>
+            </div>
+            <div class="option" id="g_8_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Marking of trees</span>
+            </div>
+            <div class="option" id="g_8_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Road construction</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_8">
+            Correct Answer: <strong>A. Soil erosion</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 9 </div>
+          <div class="q-text">What is the main reason for avoiding logging operations during the rainy season?</div>
+          <div class="options">
+            <div class="option" id="g_9_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Increased risk of tree diseases</span>
+            </div>
+            <div class="option" id="g_9_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Poor visibility for workers</span>
+            </div>
+            <div class="option" id="g_9_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Unserviceable roads and risk of vehicles getting stuck</span>
+            </div>
+            <div class="option" id="g_9_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Higher timber prices</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_9">
+            Correct Answer: <strong>C. Unserviceable roads and risk of vehicles getting stuck</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 10 </div>
+          <div class="q-text">Which of the following best defines 'annual increment' in forest yield studies?</div>
+          <div class="options">
+            <div class="option" id="g_10_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">The number of trees planted each year</span>
+            </div>
+            <div class="option" id="g_10_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">The yearly increase in volume or biomass of growing stock</span>
+            </div>
+            <div class="option" id="g_10_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">The amount of timber harvested annually</span>
+            </div>
+            <div class="option" id="g_10_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">The loss due to natural calamities</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_10">
+            Correct Answer: <strong>B. The yearly increase in volume or biomass of growing stock</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 11 </div>
+          <div class="q-text">In yield regulation, which method involves dividing the total growing stock by the rotation age to determine annual yield?</div>
+          <div class="options">
+            <div class="option" id="g_11_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Area control method</span>
+            </div>
+            <div class="option" id="g_11_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Volume control method</span>
+            </div>
+            <div class="option" id="g_11_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Increment method</span>
+            </div>
+            <div class="option" id="g_11_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Stocking method</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_11">
+            Correct Answer: <strong>B. Volume control method</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 12 </div>
+          <div class="q-text">Which of the following is a direct consequence of improper planning in logging operations?</div>
+          <div class="options">
+            <div class="option" id="g_12_a">
+              <span class="opt-letter">A</span>
+              <span class="opt-text">Efficient timber extraction</span>
+            </div>
+            <div class="option" id="g_12_b">
+              <span class="opt-letter">B</span>
+              <span class="opt-text">Increased wastage and operational delays</span>
+            </div>
+            <div class="option" id="g_12_c">
+              <span class="opt-letter">C</span>
+              <span class="opt-text">Improved regeneration rates</span>
+            </div>
+            <div class="option" id="g_12_d">
+              <span class="opt-letter">D</span>
+              <span class="opt-text">Higher timber grades</span>
+            </div>
+          </div>
+          <div class="answer-box" id="ans_g_12">
+            Correct Answer: <strong>B. Increased wastage and operational delays</strong>
+          </div>
+        </div>
+  </div>
+
+  <script>
+    const KEY = {"a_1": "c", "a_2": "c", "a_3": "d", "a_4": "b", "a_5": "d", "a_6": "b", "a_7": "b", "a_8": "d", "a_9": "c", "a_10": "b", "g_1": "b", "g_2": "a", "g_3": "b", "g_4": "b", "g_5": "b", "g_6": "b", "g_7": "b", "g_8": "a", "g_9": "c", "g_10": "b", "g_11": "b", "g_12": "b"};
+    let visible = false;
+    function toggleAnswers() {
+      visible = !visible;
+      const btn = document.getElementById('toggleBtn');
+      btn.textContent = visible ? 'Hide Answers' : 'Show Answers';
+      btn.className   = visible ? 'show-btn active' : 'show-btn';
+      for (const [qid, correct] of Object.entries(KEY)) {
+        const box = document.getElementById('ans_' + qid);
+        if (box) box.style.display = visible ? 'block' : 'none';
+        const opt = document.getElementById(qid + '_' + correct);
+        if (opt) opt.className = visible ? 'option correct' : 'option';
+      }
+    }
+  </script>
+</body>
+</html>
